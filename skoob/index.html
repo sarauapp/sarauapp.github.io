@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Mudança de Estante · Sarau</title>
-<meta name="description" content="Extensão do Sarau para levar sua estante do Skoob: livros, notas, datas e resenhas.">
+<meta name="description" content="Extensão do Sarau para levar sua estante do Skoob, do Kindle e do Maratona: livros, notas, datas e resenhas.">
 <link rel="icon" href="../simbolo.png">
 <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo.css">
@@ -24,21 +24,23 @@
   .miudo { font-size: 14px; color: #7A6274; }
   details { border-top: 1px solid #E7D7B8; padding: 12px 0; }
   summary { cursor: pointer; font-weight: 500; }
+  .video { margin: 8px 0 12px; }
+  .video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #2B1B28; border-radius: 18px; box-shadow: 0 10px 30px rgba(77, 48, 72, .18); }
 </style>
 </head>
 <body><main>
 <p><a href="../"><img src="../img/logo-horizontal.png" alt="Sarau" height="40"></a></p>
 <h1>Mudança de Estante</h1>
-<p class="chamada">Traga sua estante do Skoob para o Sarau: seus livros, suas notas e suas resenhas, sem começar do zero.</p>
+<p class="chamada">Traga sua estante do Skoob, do Kindle e do Maratona para o Sarau: seus livros, suas notas e suas resenhas, sem começar do zero.</p>
 
 <div class="topo">
   <div>
-    <p>A extensão <strong>Mudança de Estante</strong> lê a sua estante do Skoob, no seu computador, e gera um arquivo que o Sarau importa em poucos toques.</p>
+    <p>A extensão <strong>Mudança de Estante</strong> lê a sua estante do Skoob, do Kindle ou do Maratona, no seu computador, e gera um arquivo que o Sarau importa em poucos toques.</p>
     <ul class="lista-ok">
       <li>Lidos, lendo e quero ler</li>
       <li>Notas, com meia estrela</li>
       <li>Datas em que você terminou cada livro</li>
-      <li>Suas resenhas</li>
+      <li>Suas resenhas do Skoob e seus comentários do Maratona</li>
       <li>ISBN de cada livro, para achar a edição certa</li>
     </ul>
     <p><a class="botao" href="mudanca-de-estante.zip" download>Baixar a extensão (.zip)</a></p>
@@ -46,6 +48,15 @@
   </div>
   <img class="previa" src="previa.webp" alt="Tela da extensão mostrando a estante pronta para o Sarau">
 </div>
+
+<h2>Veja como funciona</h2>
+<div class="video">
+  <video controls playsinline preload="metadata" poster="tutorial-capa.jpg">
+    <source src="tutorial.mp4" type="video/mp4">
+    Seu navegador não abriu o vídeo. <a href="tutorial.mp4">Baixe o vídeo aqui</a>.
+  </video>
+</div>
+<p class="miudo">Tutorial de 1 minuto e meio, com narração: instalação, Skoob, Kindle, Maratona e importação no app.</p>
 
 <h2>Como instalar</h2>
 <p class="aviso">A extensão ainda está em teste e não está na Chrome Web Store. Por enquanto, a instalação é feita pelo modo de programador do Chrome. São só uma vez e uns 2 minutos.</p>
@@ -57,17 +68,23 @@
 
 <h2>Como usar</h2>
 <div class="passo"><b class="n">1</b>Entre no Skoob, abra a <strong>Estante</strong> do seu perfil e aperte <strong>F5</strong>.</div>
-<div class="passo"><b class="n">2</b>Clique no ícone do Sarau e em <strong>Coletar minha estante</strong>. Leva alguns minutos. Pode fechar a janelinha: a coleta continua na aba do Skoob.</div>
-<div class="passo"><b class="n">3</b>Quando aparecer <strong>Sua estante está pronta</strong>, clique em <strong>Baixar arquivo para o Sarau</strong>. O arquivo vai para a pasta Downloads.</div>
-<div class="passo"><b class="n">4</b>Mande o arquivo para o celular (por e-mail, WhatsApp ou Google Drive). No Sarau, vá em <strong>Estante › + › Importar</strong> e escolha o arquivo. Deixe o app aberto até terminar.</div>
+<div class="passo"><b class="n">2</b>Clique no ícone do Sarau e em <strong>Coletar do Skoob para o Sarau</strong>. Leva alguns minutos. Pode fechar a janelinha: a coleta continua na aba do Skoob.</div>
+<div class="passo"><b class="n">3</b>Quando a estante estiver pronta, clique em <strong>Baixar arquivo para o Sarau</strong>. O arquivo vai para a pasta Downloads.</div>
+<div class="passo"><b class="n">4</b>Mande o arquivo para o celular (por e-mail, WhatsApp ou Google Drive). No Sarau, vá em <strong>Estante › + › Importar de outro app</strong> e escolha o arquivo. Deixe o app aberto até terminar.</div>
+
+<h3>Kindle</h3>
+<p>Abra <code>ler.amazon.com.br</code> (ou <code>read.amazon.com</code>), entre na sua conta da Amazon e aperte <strong>F5</strong>. Clique no ícone do Sarau, em <strong>Coletar do Kindle para o Sarau</strong> e depois em <strong>Baixar arquivo para o Sarau</strong>. Os livros chegam como <em>No meu Kindle</em>, sem as amostras grátis.</p>
+
+<h3>Maratona</h3>
+<p>Abra <code>maratona.app</code> na página das suas <strong>estantes</strong>, entre na sua conta e aperte <strong>F5</strong>. Clique no ícone do Sarau e em <strong>Coletar do Maratona para o Sarau</strong>. A extensão passa por todas as estantes sozinha; depois é só baixar o arquivo e importar no app do mesmo jeito.</p>
 
 <h2>Perguntas</h2>
-<details><summary>Meus dados vão para algum lugar?</summary><p>Não. A extensão usa a sua própria conta do Skoob, no seu computador, e só guarda os dados dentro dela até virar o arquivo. Nada é enviado para o Sarau nem para ninguém até você mesma importar o arquivo no app.</p></details>
+<details><summary>Meus dados vão para algum lugar?</summary><p>Não. A extensão usa a sua própria conta (do Skoob, da Amazon ou do Maratona), no seu computador, e só guarda os dados dentro dela até virar o arquivo. Nada é enviado para o Sarau nem para ninguém até você mesma importar o arquivo no app.</p></details>
 <details><summary>Alguns livros aparecem como "Sem ISBN". E agora?</summary><p>Eles vão no arquivo mesmo assim: o Sarau procura pelo título e pelo autor. Se algum não for encontrado, dá para adicionar na hora da importação e colocar a capa depois, pela página do livro.</p></details>
 <details><summary>Por que alguns livros "Não vão para o Sarau"?</summary><p>A extensão mostra o motivo de cada um: abandonados (o Sarau ainda não importa), desejados (marque a opção para levar como Quero ler) e livros que estão só em "Tenho" no Skoob, sem estante de leitura.</p></details>
 <details><summary>Funciona no celular?</summary><p>Não: extensões só funcionam no Chrome do computador. Se você não tem computador, pode exportar sua estante por outras extensões ou planilhas: o Sarau lê arquivos do Goodreads, do StoryGraph e planilhas simples.</p></details>
-<details><summary>Deu erro. O que eu faço?</summary><p>Aperte F5 na aba do Skoob e tente de novo. Se continuar, escreva para <a href="mailto:contato.sarauapp@gmail.com">contato.sarauapp@gmail.com</a> ou use <em>Conta › Enviar opinião ou erro</em> no app.</p></details>
+<details><summary>Deu erro. O que eu faço?</summary><p>Aperte F5 na aba do Skoob, do Kindle ou do Maratona e tente de novo. Se continuar, escreva para <a href="mailto:contato.sarauapp@gmail.com">contato.sarauapp@gmail.com</a> ou use <em>Conta › Enviar opinião ou erro</em> no app.</p></details>
 
-<p class="miudo" style="margin-top:40px">O Sarau não tem ligação com o Skoob. A extensão apenas ajuda você a levar os seus próprios dados de leitura. · <a href="../privacidade.html">Privacidade</a></p>
+<p class="miudo" style="margin-top:40px">O Sarau não tem ligação com o Skoob, a Amazon ou o Maratona. A extensão apenas ajuda você a levar os seus próprios dados de leitura. · <a href="../privacidade.html">Privacidade</a></p>
 </main></body>
 </html>
