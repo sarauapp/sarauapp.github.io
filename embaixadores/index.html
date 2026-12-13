@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embaixadores do Sarau</title>
+<meta name="description" content="Conheça os leitores que levam o Sarau para as suas comunidades.">
+<meta property="og:title" content="Embaixadores do Sarau">
+<meta property="og:description" content="Conheça os leitores que levam o Sarau para as suas comunidades.">
+<meta property="og:image" content="https://sarauapp.github.io/img/mesmo-capitulo.webp">
+<link rel="icon" href="../simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../e/e.css">
+<style>
+  .busca{width:100%;min-height:50px;border-radius:14px;border:1.5px solid #E6D3BC;background:#FFF9EE;padding:0 16px;font:inherit;color:#3B2638}
+  .busca:focus{outline:2px solid #C98262;outline-offset:1px}
+  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+  .emb{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:#3B2638;
+    background:#FFF9EE;border:1.5px solid #E6D3BC;border-radius:18px;padding:18px 10px;transition:transform .15s,border-color .15s}
+  .emb:hover{transform:translateY(-2px);border-color:#C98262;color:#3B2638}
+  .emb .foto{width:84px;height:84px;border-width:3px}
+  .emb .inicial{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:#4D3048;color:#FFF8E7;font:400 36px Baskervville,Georgia,serif}
+  .emb strong{font-family:Baskervville,Georgia,serif;font-weight:600;font-size:18px;line-height:1.15;color:#4D3048}
+  .emb span{font-size:13px;color:#6B4E66}
+  .acesso{display:flex;flex-direction:column;gap:12px}
+  .acesso .botao{display:flex;align-items:center;justify-content:center;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="tela">
+  <aside class="painel" aria-hidden="true">
+    <img src="../img/logo-horizontal.png" alt="" style="height:34px;width:auto;align-self:flex-start;background:#FBF4E6;border-radius:10px;padding:6px 10px">
+    <img class="ilustra" src="../img/mesmo-capitulo.webp" alt="">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2>Quem puxa a cadeira para mais gente</h2>
+      <p>Os embaixadores são leitores que levam o Sarau para as suas comunidades de leitura.</p>
+      <p class="rodape-painel">sarauapp.github.io</p>
+    </div>
+  </aside>
+
+  <main class="conteudo">
+    <div class="coluna">
+      <div class="topo">
+        <a href="../"><img src="../img/logo-horizontal.png" alt="Sarau"></a>
+        <a href="../e/editar.html">Área do embaixador</a>
+      </div>
+
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <p class="rotulo">Embaixadores do Sarau</p>
+        <h1 style="margin:0;font-size:38px;line-height:1.1">Leitores que levam o Sarau adiante</h1>
+        <p class="miudo" style="font-size:15px">Toque num nome para ver a página da pessoa, saber o que ela está lendo e baixar o app pelo link dela.</p>
+      </section>
+
+      <input id="busca" class="busca" type="search" placeholder="Procurar pelo nome, @ ou cidade" aria-label="Procurar embaixador">
+
+      <p id="carregando" class="miudo" style="text-align:center;padding:24px 0">Carregando…</p>
+      <p id="vazio" class="miudo escondido" style="text-align:center;padding:24px 0">Ninguém encontrado com esse nome.</p>
+      <p id="erro" class="miudo escondido" style="text-align:center;padding:24px 0">Não deu para carregar agora. Tente de novo daqui a pouco.</p>
+      <div id="lista" class="lista"></div>
+
+      <section class="cartao acesso">
+        <p class="rotulo">Você é embaixador(a)?</p>
+        <p style="margin:0">Entre com a sua conta do Sarau para editar a sua página e ver quantas pessoas a visitaram. Só você vê essa parte.</p>
+        <a class="botao" href="../e/editar.html">Entrar na minha página</a>
+        <p class="miudo">Ainda não tem página? Entre do mesmo jeito e preencha os seus dados. A equipe do Sarau aprova antes de ela ficar pública.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="../e/config.js"></script>
+<script>
+(function () {
+  var C = window.SARAU;
+  var $ = function (id) { return document.getElementById(id); };
+  var todos = [];
+
+  function semAcento(t) { return (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+
+  function cartao(e) {
+    var a = document.createElement('a');
+    a.className = 'emb';
+    a.href = '../e/?a=' + encodeURIComponent(e.usuario);
+    if (e.foto_path) {
+      var img = document.createElement('img');
+      img.className = 'foto';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = C.supabaseUrl + '/storage/v1/object/public/embaixadores/' + e.foto_path.split('/').map(encodeURIComponent).join('/');
+      a.appendChild(img);
+    } else {
+      var ini = document.createElement('div');
+      ini.className = 'inicial';
+      ini.textContent = (e.nome || e.usuario || '?').trim().charAt(0).toUpperCase();
+      a.appendChild(ini);
+    }
+    var n = document.createElement('strong');
+    n.textContent = e.nome || '@' + e.usuario;
+    a.appendChild(n);
+    var s = document.createElement('span');
+    s.textContent = '@' + e.usuario + (e.cidade ? ' · ' + e.cidade : '');
+    a.appendChild(s);
+    return a;
+  }
+
+  function mostrar() {
+    var q = semAcento($('busca').value.trim().replace(/^@/, ''));
+    var lista = $('lista');
+    lista.innerHTML = '';
+    var achados = todos.filter(function (e) {
+      return !q || semAcento([e.nome, e.usuario, e.cidade].join(' ')).indexOf(q) >= 0;
+    });
+    achados.forEach(function (e) { lista.appendChild(cartao(e)); });
+    $('vazio').classList.toggle('escondido', achados.length > 0);
+    if (!todos.length) $('vazio').textContent = 'Os primeiros embaixadores aparecem aqui em breve.';
+  }
+
+  fetch(C.supabaseUrl + '/rest/v1/rpc/embaixadores_publicos', {
+    method: 'POST',
+    headers: { 'apikey': C.supabaseAnonKey, 'Authorization': 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json' },
+    body: '{}'
+  }).then(function (r) { if (!r.ok) throw new Error('falhou'); return r.json(); })
+    .then(function (dados) {
+      $('carregando').classList.add('escondido');
+      todos = Array.isArray(dados) ? dados : [];
+      mostrar();
+    })
+    .catch(function () {
+      $('carregando').classList.add('escondido');
+      $('erro').classList.remove('escondido');
+    });
+
+  $('busca').addEventListener('input', mostrar);
+})();
+</script>
+</body>
+</html>

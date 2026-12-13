@@ -120,7 +120,7 @@
   }
 
   function lojas() {
-    var lancou = Date.now() >= new Date(C.lancamento).getTime();
+    var lancou = !!C.downloadLiberado;
     var play = $('play'), apple = $('apple');
     var ref = encodeURIComponent('utm_source=embaixador&utm_medium=site&utm_campaign=' + usuario);
     if (lancou) {

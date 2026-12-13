@@ -43,7 +43,8 @@
   .menu { display: flex; gap: 26px; align-items: center; font-size: 15px; }
   .menu a { text-decoration: none; }
   .menu a:not(.botao):hover { color: var(--terracota); }
-  @media (max-width: 760px) { .menu a:not(.botao) { display: none; } }
+  @media (max-width: 760px) { .menu a:not(.botao):not(.sempre) { display: none; } .menu { gap: 12px; font-size: 14px; } .menu .botao { white-space: nowrap; } }
+  @media (max-width: 420px) { .logo-topo { max-width: 100px; height: auto !important; } .menu .botao.pequeno { padding: 8px 12px; } }
 
   .botao { display: inline-flex; align-items: center; gap: 10px; background: var(--ameixa); color: var(--marfim); text-decoration: none; font-weight: 500; padding: 14px 24px; border-radius: 999px; transition: transform .15s, background .15s; }
   .botao:hover { background: var(--ameixa-escura); transform: translateY(-1px); }
@@ -174,7 +175,8 @@
       <a href="#recursos">O que tem</a>
       <a href="#clubes">Clubes</a>
       <a href="#perguntas">Perguntas</a>
-      <a class="botao pequeno" href="#baixar">Chega em 20/12</a>
+      <a class="sempre" href="embaixadores/">Embaixadores</a>
+      <a class="botao pequeno" id="menu-baixar" href="#baixar">Chega em 20/12</a>
     </nav>
   </div>
 </header>
@@ -187,9 +189,9 @@
         <h1>Puxe uma cadeira. <span class="italico">Aqui se lê junto.</span></h1>
         <p class="chamada suave">Sua estante, seus clubes do livro e leitores que gostam do que você gosta, num só lugar.</p>
         <div class="lojas">
-          <span class="botao desligado">
+          <span class="botao desligado loja-play" aria-disabled="true">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4 13.6 12l-9.4 9.6c-.3-.2-.5-.6-.5-1.1V3.5c0-.5.2-.9.5-1.1Zm10.8 11 2.6 2.6-11 6.3 8.4-8.9Zm3.9-3.9 2.5 1.4c.8.5.8 1.7 0 2.2l-2.5 1.4-2.8-2.5 2.8-2.5ZM6.6 1.7l11 6.3L15 10.6 6.6 1.7Z"/></svg>
-            Dia 20/12 no Google Play
+            <span>Dia 20/12 no Google Play</span>
           </span>
           <span class="botao desligado">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg>
@@ -331,7 +333,7 @@
       </div>
       <div class="perguntas">
         <details><summary>O Sarau é grátis?</summary><p>Sim. Dá para usar tudo sem pagar e sem anúncios.</p></details>
-        <details><summary>Funciona no iPhone?</summary><p>A versão para Android já está no Google Play. A do iPhone está a caminho da App Store.</p></details>
+        <details><summary>Funciona no iPhone?</summary><p>O Sarau chega ao Google Play e à App Store no dia 20 de dezembro.</p></details>
         <details><summary>Consigo trazer minha estante de outro app?</summary><p>Consegue. Dá para importar um arquivo .csv, ler o código de barras dos seus livros ou fotografar a prateleira para o app reconhecer os títulos.</p></details>
         <details><summary>Quem vê o que eu leio?</summary><p>Você escolhe. O perfil pode ser só para quem você aprovar, e dá para esconder livros específicos. Sua meta e suas estatísticas são só suas.</p></details>
         <details><summary>Posso levar o meu clube do livro?</summary><p>Pode. Crie o clube, convide o grupo pelo código e use o cronograma, os encontros e a Roda de conversa no lugar de vários apps.</p></details>
@@ -345,9 +347,9 @@
       <h2>Tem uma cadeira <span class="italico">esperando por você</span></h2>
       <p class="suave">No dia 20 de dezembro o Sarau chega ao Google Play e à App Store. Até lá, siga a gente no Instagram: <a href="https://instagram.com/sarauapp">@sarauapp</a>.</p>
       <div class="lojas">
-        <span class="botao desligado">
+        <span class="botao desligado loja-play" aria-disabled="true">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4 13.6 12l-9.4 9.6c-.3-.2-.5-.6-.5-1.1V3.5c0-.5.2-.9.5-1.1Zm10.8 11 2.6 2.6-11 6.3 8.4-8.9Zm3.9-3.9 2.5 1.4c.8.5.8 1.7 0 2.2l-2.5 1.4-2.8-2.5 2.8-2.5ZM6.6 1.7l11 6.3L15 10.6 6.6 1.7Z"/></svg>
-            Dia 20/12 no Google Play
+            <span>Dia 20/12 no Google Play</span>
           </span>
         <span class="botao desligado">Dia 20/12 na App Store</span>
       </div>
@@ -361,13 +363,32 @@
     <nav>
       <a href="termos.html">Termos de uso</a>
       <a href="privacidade.html">Privacidade</a>
+      <a href="embaixadores/">Embaixadores</a>
       <a href="excluir-conta.html">Excluir conta</a>
       <a href="mailto:contato.sarauapp@gmail.com">contato.sarauapp@gmail.com</a>
     </nav>
   </div>
 </footer>
 
+<script src="e/config.js"></script>
 <script>
+  // Dia 20/12: com downloadLiberado = true em e/config.js, os botões do Google Play viram links de verdade.
+  (function () {
+    var C = window.SARAU || {};
+    if (!C.downloadLiberado) return;
+    var url = 'https://play.google.com/store/apps/details?id=' + C.androidPackage +
+      '&referrer=' + encodeURIComponent('utm_source=site&utm_medium=inicio');
+    document.querySelectorAll('.loja-play').forEach(function (el) {
+      var a = document.createElement('a');
+      a.className = 'botao';
+      a.href = url;
+      a.innerHTML = el.innerHTML;
+      a.querySelector('span').textContent = 'Baixar no Google Play';
+      el.replaceWith(a);
+    });
+    var m = document.getElementById('menu-baixar');
+    if (m) { m.href = url; m.textContent = 'Baixar o app'; }
+  })();
   const topo = document.getElementById('topo');
   addEventListener('scroll', () => topo.classList.toggle('rolou', scrollY > 8), { passive: true });
   const obs = new IntersectionObserver((itens) => itens.forEach((i) => {
