@@ -5,7 +5,7 @@
 <h1>Você recebeu um convite</h1>
 <p>Seu código é:</p><p class="codigo" id="codigo">——</p>
 <p><a class="botao" id="abrir" href="#">Abrir no Sarau</a></p>
-<p>Ainda não tem o app? Baixe na <a href="https://play.google.com/store/apps/details?id=app.sarau.leitura">Google Play</a>, crie sua conta e toque em <strong>Entrar com código</strong>.</p>
+<p>Ainda não tem o app? O Sarau chega ao Google Play e à App Store em 20 de dezembro.</p>
 <script>
 var c=(new URLSearchParams(location.search).get('codigo')||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,6);
 document.getElementById('codigo').textContent=c||'——';

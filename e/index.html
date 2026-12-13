@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embaixador(a) do Sarau</title>
+<meta name="description" content="Vem ler comigo no Sarau, a rede social de leitores.">
+<meta property="og:title" content="Vem ler comigo no Sarau">
+<meta property="og:description" content="Monte sua estante, acompanhe leituras e entre nos clubes do livro. É grátis.">
+<meta property="og:image" content="https://sarauapp.github.io/img/mesmo-capitulo.webp">
+<link rel="icon" href="../simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="e.css">
+</head>
+<body>
+<div class="tela">
+  <aside class="painel" aria-hidden="true">
+    <img src="../img/logo-horizontal.png" alt="" style="height:34px;width:auto;align-self:flex-start;background:#FBF4E6;border-radius:10px;padding:6px 10px">
+    <img class="ilustra" src="../img/mesmo-capitulo.webp" alt="">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2>Leitores se encontram no Sarau</h2>
+      <p>Estante, clubes do livro, desafios e conversa boa sobre livros, tudo num lugar só.</p>
+      <p class="rodape-painel">Grátis para Android e iPhone</p>
+    </div>
+  </aside>
+
+  <main class="conteudo">
+    <div class="coluna">
+      <div class="topo">
+        <img src="../img/logo-horizontal.png" alt="Sarau">
+        <a href="../">Conheça o Sarau</a>
+      </div>
+
+      <p id="carregando" class="miudo" style="text-align:center;padding:40px 0">Abrindo a página…</p>
+
+      <div id="nao-achou" class="escondido cartao" style="text-align:center;display:flex;flex-direction:column;gap:10px">
+        <h1 style="margin:0;font-size:30px">Página não encontrada</h1>
+        <p style="margin:0">Esse link de embaixador não existe ou ainda está em aprovação.</p>
+        <p style="margin:0"><a href="../">Conheça o Sarau</a></p>
+      </div>
+
+      <div id="pagina" class="escondido" style="display:flex;flex-direction:column;gap:26px">
+        <section class="perfil">
+          <img id="foto" class="foto escondido" alt="">
+          <p class="selo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+            <span id="selo">Embaixador(a) do Sarau</span>
+          </p>
+          <h1 id="nome"></h1>
+          <p id="sub" class="miudo" style="font-size:15px"></p>
+          <ul id="generos" class="etiquetas"></ul>
+        </section>
+
+        <section id="bloco-recado" class="cartao escondido" style="display:flex;flex-direction:column;gap:10px">
+          <p class="rotulo">Por que eu leio no Sarau</p>
+          <p id="recado" class="recado"></p>
+        </section>
+
+        <section id="bloco-lendo" class="cartao lendo escondido">
+          <img id="capa" alt="" class="escondido">
+          <div id="sem-capa" class="sem-capa escondido" aria-hidden="true"></div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <p class="rotulo">Lendo agora</p>
+            <p id="livro" class="serifa" style="margin:0;font-size:20px;line-height:1.2"></p>
+            <p id="autor" class="miudo" style="font-size:14px"></p>
+          </div>
+        </section>
+
+        <section class="chamada">
+          <h2>Vem ler comigo no Sarau</h2>
+          <p>Monte sua estante, acompanhe o que estou lendo e entre nos clubes do livro. É grátis.</p>
+          <a id="play" class="loja play" href="#">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>
+            <span>Baixar no Google Play</span></a>
+          <a id="apple" class="loja apple" href="#">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            <span>Baixar na App Store</span></a>
+          <div id="codigo-ind" class="codigo-ind escondido">
+            <p style="font-size:13px">No cadastro, em “Algum embaixador te indicou?”, use:</p>
+            <p id="arroba" class="serifa"></p>
+          </div>
+        </section>
+
+        <section class="recursos">
+          <h2>O que você encontra no Sarau</h2>
+          <div class="recurso"><img src="../img/leitora.webp" alt=""><p><strong>Sua estante</strong>Lidos, lendo, quero ler e sua meta do ano. Traga seus livros do Skoob, Kindle ou Maratona.</p></div>
+          <div class="recurso"><img src="../img/roda.webp" alt=""><p><strong>Clubes do livro</strong>Leia junto, com cronograma por etapas e roda de conversa.</p></div>
+          <div class="recurso"><img src="../img/checkin.webp" alt=""><p><strong>Desafios e jornadas</strong>Metas de leitura em grupo, com lacres e relíquias para colecionar.</p></div>
+        </section>
+      </div>
+
+      <footer class="rodape">
+        <p style="margin:0">Sarau · rede social de leitores</p>
+        <p style="margin:0"><a href="../privacidade.html">Privacidade</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var C = window.SARAU;
+  var GENEROS = { 'thriller': 'Thriller', 'romance': 'Romance', 'fantasia': 'Fantasia', 'classicos': 'Clássicos',
+    'terror': 'Terror', 'nao-ficcao': 'Não ficção', 'poesia': 'Poesia', 'ficcao-cientifica': 'Ficção científica',
+    'jovem-adulto': 'Jovem adulto', 'nacionais': 'Autores nacionais', 'hq': 'HQ e mangá', 'cristaos': 'Cristãos' };
+  var SELO = { a: 'Embaixadora do Sarau', o: 'Embaixador do Sarau', x: 'Embaixador(a) do Sarau' };
+  var $ = function (id) { return document.getElementById(id); };
+  var mostra = function (el) { el.classList.remove('escondido'); };
+
+  var param = new URLSearchParams(location.search).get('a') || '';
+  var usuario = param.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_.]/g, '').slice(0, 20);
+
+  function rpc(nome, corpo) {
+    return fetch(C.supabaseUrl + '/rest/v1/rpc/' + nome, {
+      method: 'POST',
+      headers: { 'apikey': C.supabaseAnonKey, 'Authorization': 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify(corpo)
+    }).then(function (r) { if (!r.ok) throw new Error('falhou'); return r.json(); });
+  }
+
+  function lojas() {
+    var lancou = Date.now() >= new Date(C.lancamento).getTime();
+    var play = $('play'), apple = $('apple');
+    var ref = encodeURIComponent('utm_source=embaixador&utm_medium=site&utm_campaign=' + usuario);
+    if (lancou) {
+      play.href = 'https://play.google.com/store/apps/details?id=' + C.androidPackage + '&referrer=' + ref;
+      if (C.appleAppId) {
+        apple.href = 'https://apps.apple.com/br/app/id' + C.appleAppId +
+          (C.appleProviderToken ? '?pt=' + encodeURIComponent(C.appleProviderToken) + '&ct=' + encodeURIComponent('emb-' + usuario) + '&mt=8' : '');
+      } else { desliga(apple, 'App Store · em breve'); }
+    } else {
+      desliga(play, 'Google Play · chega em 20/12');
+      desliga(apple, 'App Store · chega em 20/12');
+    }
+  }
+  function desliga(a, texto) {
+    a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+    a.querySelector('span').textContent = texto;
+  }
+
+  if (!usuario) { $('carregando').classList.add('escondido'); mostra($('nao-achou')); return; }
+
+  rpc('embaixador_publico', { p_usuario: usuario }).then(function (dados) {
+    $('carregando').classList.add('escondido');
+    if (!dados || !dados.pagina) { mostra($('nao-achou')); return; }
+    var p = dados.pagina;
+    document.title = (p.nome || '@' + dados.usuario) + ' · ' + (SELO[p.tratamento] || SELO.x);
+    $('selo').textContent = SELO[p.tratamento] || SELO.x;
+    $('nome').textContent = p.nome || '@' + dados.usuario;
+    var sub = [];
+    if (p.instagram) sub.push('@' + p.instagram);
+    if (p.cidade) sub.push(p.cidade);
+    $('sub').textContent = sub.join(' · ');
+    if (p.foto_path) {
+      $('foto').src = C.supabaseUrl + '/storage/v1/object/public/embaixadores/' + p.foto_path.split('/').map(encodeURIComponent).join('/');
+      $('foto').alt = 'Foto de ' + (p.nome || dados.usuario);
+      mostra($('foto'));
+    }
+    (p.generos || []).forEach(function (g) {
+      if (!GENEROS[g]) return;
+      var li = document.createElement('li'); li.textContent = GENEROS[g]; $('generos').appendChild(li);
+    });
+    if (p.recado) { $('recado').textContent = '“' + p.recado + '”'; mostra($('bloco-recado')); }
+    if (dados.lendo && dados.lendo.titulo) {
+      $('livro').textContent = dados.lendo.titulo;
+      $('autor').textContent = (dados.lendo.autores || []).join(', ');
+      if (dados.lendo.capa && /^https:\/\//.test(dados.lendo.capa)) {
+        $('capa').src = dados.lendo.capa; $('capa').alt = 'Capa de ' + dados.lendo.titulo; mostra($('capa'));
+      } else { mostra($('sem-capa')); }
+      mostra($('bloco-lendo'));
+    }
+    $('arroba').textContent = '@' + dados.usuario;
+    if (C.campoIndicacao) mostra($('codigo-ind'));
+    lojas();
+    mostra($('pagina'));
+
+    // conta a visita uma vez por sessão do navegador
+    var chave = 'sarau-visita-' + usuario, ja = false;
+    try { ja = sessionStorage.getItem(chave) === '1'; } catch (e) {}
+    if (!ja) {
+      rpc('registrar_visita_embaixador', { p_usuario: usuario }).catch(function () {});
+      try { sessionStorage.setItem(chave, '1'); } catch (e) {}
+    }
+  }).catch(function () {
+    $('carregando').textContent = 'Não conseguimos abrir a página agora. Tente de novo em instantes.';
+  });
+})();
+</script>
+</body>
+</html>

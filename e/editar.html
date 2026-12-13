@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Minha página de embaixador(a) · Sarau</title>
+<link rel="icon" href="../simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="e.css">
+</head>
+<body>
+<div class="tela">
+  <aside class="painel" aria-hidden="true">
+    <img src="../img/logo-horizontal.png" alt="" style="height:34px;width:auto;align-self:flex-start;background:#FBF4E6;border-radius:10px;padding:6px 10px">
+    <img class="ilustra" src="../img/roda.webp" alt="">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2>Que bom ter você levando mais leitores para o Sarau</h2>
+      <p>Monte sua página, compartilhe seu link e acompanhe quantas pessoas chegaram por você.</p>
+    </div>
+  </aside>
+
+  <main class="conteudo">
+    <div class="coluna">
+      <div class="topo">
+        <img src="../img/logo-horizontal.png" alt="Sarau">
+        <button id="sair" type="button" class="escondido" style="background:none;border:0;font:inherit;font-size:14px;font-weight:500;color:#8A4A33;cursor:pointer;min-height:44px">Sair</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h1 style="margin:0;font-size:34px;line-height:1.1">Sua página de embaixador(a)</h1>
+        <p style="margin:0">Preencha do seu jeito. A página vai ao ar depois que a equipe do Sarau aprovar.</p>
+      </div>
+
+      <!-- Entrar -->
+      <form id="form-entrar" class="escondido" novalidate>
+        <p class="aviso espera" style="margin:0">Entre com a mesma conta que você usa no app do Sarau. Ainda não tem conta? Crie no app e volte aqui.</p>
+        <div class="campo">
+          <label for="login">E-mail ou @ do Sarau</label>
+          <input id="login" type="text" autocomplete="username" autocapitalize="none" required>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" autocomplete="current-password" required>
+        </div>
+        <p id="erro-entrar" class="aviso erro escondido" role="alert"></p>
+        <button class="botao" type="submit">Entrar</button>
+      </form>
+
+      <!-- Painel do embaixador -->
+      <div id="area" class="escondido" style="display:flex;flex-direction:column;gap:22px">
+        <p id="status" class="aviso escondido" role="status"></p>
+
+        <section id="bloco-link" class="escondido" style="background:#4D3048;color:#FFF8E7;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+          <p class="rotulo" style="color:#F1E2EC">Seu link de convite</p>
+          <div class="link-box">
+            <code id="meu-link"></code>
+            <button id="copiar" type="button" class="botao" style="min-height:44px;background:#FFF8E7;color:#4D3048;padding:0 16px">Copiar</button>
+          </div>
+          <div class="numeros">
+            <div><b id="n-visitas">0</b><span>visitas</span></div>
+            <div><b id="n-semana">0</b><span>nos últimos 7 dias</span></div>
+            <div><b id="n-contas">0</b><span>contas indicadas</span></div>
+          </div>
+          <p id="nota-contas" style="margin:0;font-size:13px;color:#F1E2EC">Contas indicadas: quem escreve seu @ em “Algum embaixador te indicou?” ao criar a conta no app.</p>
+          <a id="ver-pagina" href="#" class="escondido" style="color:#FFF8E7;font-weight:700">Ver minha página</a>
+        </section>
+
+        <form id="form-pagina" novalidate>
+          <div style="display:flex;gap:16px;align-items:center">
+            <img id="foto-previa" alt="" style="width:88px;height:88px;border-radius:50%;object-fit:cover;background:#EAD9C7;flex:none">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="foto" class="botao claro" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;cursor:pointer">Escolher foto</label>
+              <input id="foto" type="file" accept="image/jpeg,image/png,image/webp" style="position:absolute;opacity:0;width:1px;height:1px">
+              <p class="miudo" style="font-size:12px">Quadrada, de preferência com o rosto.</p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="nome">Nome na página</label>
+            <input id="nome" type="text" maxlength="60" required>
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
+            <legend class="legenda" style="padding:0;margin-bottom:8px">Como chamar você no selo</legend>
+            <div class="opcoes">
+              <label><input type="radio" name="tratamento" value="a"><span>Embaixadora</span></label>
+              <label><input type="radio" name="tratamento" value="o"><span>Embaixador</span></label>
+              <label><input type="radio" name="tratamento" value="x" checked><span>Embaixador(a)</span></label>
+            </div>
+          </fieldset>
+
+          <div class="dupla">
+            <div class="campo">
+              <label for="instagram">Instagram</label>
+              <input id="instagram" type="text" maxlength="31" placeholder="@seuperfil" autocapitalize="none">
+            </div>
+            <div class="campo">
+              <label for="cidade">Cidade</label>
+              <input id="cidade" type="text" maxlength="60" placeholder="Cidade, UF">
+            </div>
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend class="legenda" style="padding:0;margin-bottom:8px">O que você mais lê (até 3)</legend>
+            <div id="generos" class="opcoes"></div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="recado">Por que você lê no Sarau?</label>
+            <textarea id="recado" rows="4" maxlength="280" placeholder="Um recado curto para quem chegar pela sua página"></textarea>
+            <p id="contador" class="miudo" style="text-align:right;font-size:12px">0 / 280</p>
+          </div>
+
+          <label class="marcar"><input id="mostrar-lendo" type="checkbox" checked><span>Mostrar na página o livro que estou lendo agora (o que está como “lendo” na minha estante do Sarau)</span></label>
+
+          <div class="campo">
+            <label for="outras">Outras redes (opcional)</label>
+            <input id="outras" type="text" maxlength="120" placeholder="TikTok, YouTube ou blog">
+          </div>
+
+          <label class="marcar"><input id="autorizo" type="checkbox" required><span>Autorizo o Sarau a mostrar esses dados e a minha foto na minha página de embaixador(a).</span></label>
+
+          <p id="erro-pagina" class="aviso erro escondido" role="alert"></p>
+          <button id="enviar" class="botao" type="submit">Enviar para aprovação</button>
+          <p class="miudo" style="text-align:center;margin-top:-6px">Depois de aprovada, cada mudança passa por uma nova aprovação. Enquanto isso, a página continua com a versão anterior.</p>
+        </form>
+      </div>
+
+      <footer class="rodape">
+        <p style="margin:0">Sarau · rede social de leitores</p>
+        <p style="margin:0"><a href="../privacidade.html">Privacidade</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  var C = window.SARAU;
+  var sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+  var GENEROS = [['thriller', 'Thriller'], ['romance', 'Romance'], ['fantasia', 'Fantasia'], ['classicos', 'Clássicos'],
+    ['terror', 'Terror'], ['nao-ficcao', 'Não ficção'], ['poesia', 'Poesia'], ['ficcao-cientifica', 'Ficção científica'],
+    ['jovem-adulto', 'Jovem adulto'], ['nacionais', 'Autores nacionais'], ['hq', 'HQ e mangá'], ['cristaos', 'Cristãos']];
+  var $ = function (id) { return document.getElementById(id); };
+  var mostra = function (el) { el.classList.remove('escondido'); };
+  var esconde = function (el) { el.classList.add('escondido'); };
+  var fotoPath = null, fotoNova = null, uid = null;
+
+  // gêneros
+  GENEROS.forEach(function (g) {
+    var l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
+    i.type = 'checkbox'; i.name = 'genero'; i.value = g[0]; s.textContent = g[1];
+    i.addEventListener('change', function () {
+      var marcados = document.querySelectorAll('input[name=genero]:checked');
+      if (marcados.length > 3) i.checked = false;
+    });
+    l.appendChild(i); l.appendChild(s); $('generos').appendChild(l);
+  });
+  $('recado').addEventListener('input', function () { $('contador').textContent = $('recado').value.length + ' / 280'; });
+
+  function erroAmigavel(e) {
+    var m = (e && (e.message || e.erro)) || '';
+    if (/Entre com sua conta|JWT/.test(m)) return 'Sua sessão expirou. Entre de novo.';
+    if (/Escolha seu @/.test(m)) return 'Escolha seu @ no app do Sarau antes de criar a página.';
+    if (/instagram/.test(m)) return 'Confira o Instagram: só letras, números, ponto e _.';
+    return m && m.length < 140 ? m : 'Não deu certo agora. Tente de novo em instantes.';
+  }
+
+  // entrar
+  $('form-entrar').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var login = $('login').value.trim(), senha = $('senha').value;
+    esconde($('erro-entrar'));
+    if (!login || !senha) { $('erro-entrar').textContent = 'Preencha o e-mail (ou @) e a senha.'; mostra($('erro-entrar')); return; }
+    var botao = ev.submitter || this.querySelector('button'); botao.disabled = true;
+    try {
+      if (login.indexOf('@') > 0 && login.indexOf('.') > 0) {
+        var r = await sb.auth.signInWithPassword({ email: login, password: senha });
+        if (r.error) throw new Error('E-mail ou senha incorretos.');
+      } else {
+        var resp = await fetch(C.supabaseUrl + '/functions/v1/entrar-com-usuario', {
+          method: 'POST',
+          headers: { 'apikey': C.supabaseAnonKey, 'Authorization': 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usuario: login.replace(/^@/, ''), senha: senha })
+        });
+        var corpo = await resp.json().catch(function () { return {}; });
+        if (!resp.ok || !corpo.access_token) throw new Error(corpo.erro || 'Usuário ou senha incorretos.');
+        var s = await sb.auth.setSession({ access_token: corpo.access_token, refresh_token: corpo.refresh_token });
+        if (s.error) throw s.error;
+      }
+      $('senha').value = '';
+      await carregar();
+    } catch (e) {
+      $('erro-entrar').textContent = erroAmigavel(e); mostra($('erro-entrar'));
+    } finally { botao.disabled = false; }
+  });
+
+  $('sair').addEventListener('click', async function () { await sb.auth.signOut(); location.reload(); });
+
+  // copiar link
+  $('copiar').addEventListener('click', function () {
+    var t = $('meu-link').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      $('copiar').textContent = 'Copiado!'; setTimeout(function () { $('copiar').textContent = 'Copiar'; }, 2000);
+    }).catch(function () { window.prompt('Copie o seu link:', t); });
+  });
+
+  // foto: reduz para 640 px antes de enviar
+  $('foto').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { alert('Use uma foto JPG, PNG ou WEBP.'); return; }
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var lado = Math.min(img.width, img.height), c = document.createElement('canvas');
+      c.width = c.height = Math.min(640, lado);
+      c.getContext('2d').drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, c.width, c.height);
+      c.toBlob(function (blob) { fotoNova = blob; $('foto-previa').src = URL.createObjectURL(blob); }, 'image/jpeg', 0.86);
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
+
+  function fotoPublica(path) {
+    return C.supabaseUrl + '/storage/v1/object/public/embaixadores/' + path.split('/').map(encodeURIComponent).join('/');
+  }
+
+  // salvar
+  $('form-pagina').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    esconde($('erro-pagina'));
+    var nome = $('nome').value.trim();
+    if (!nome) { $('erro-pagina').textContent = 'Escreva o nome que vai aparecer na página.'; mostra($('erro-pagina')); return; }
+    if (!$('autorizo').checked) { $('erro-pagina').textContent = 'Marque a autorização para mostrar seus dados.'; mostra($('erro-pagina')); return; }
+    var insta = $('instagram').value.trim().replace(/^@/, '').toLowerCase();
+    if (insta && !/^[a-z0-9._]{1,30}$/.test(insta)) { $('erro-pagina').textContent = 'Confira o Instagram: só letras, números, ponto e _.'; mostra($('erro-pagina')); return; }
+    $('enviar').disabled = true; $('enviar').textContent = 'Enviando…';
+    try {
+      if (fotoNova) {
+        var caminho = uid + '/foto-' + Date.now() + '.jpg';
+        var up = await sb.storage.from('embaixadores').upload(caminho, fotoNova, { contentType: 'image/jpeg', upsert: true });
+        if (up.error) throw new Error('Não conseguimos enviar a foto. Tente outra imagem.');
+        fotoPath = caminho; fotoNova = null;
+      }
+      var generos = Array.prototype.map.call(document.querySelectorAll('input[name=genero]:checked'), function (i) { return i.value; });
+      var r = await sb.rpc('salvar_embaixador', {
+        p_nome: nome,
+        p_tratamento: (document.querySelector('input[name=tratamento]:checked') || {}).value || 'x',
+        p_instagram: insta || null,
+        p_cidade: $('cidade').value.trim() || null,
+        p_generos: generos,
+        p_recado: $('recado').value.trim() || null,
+        p_outras_redes: $('outras').value.trim() || null,
+        p_mostrar_lendo: $('mostrar-lendo').checked,
+        p_foto_path: fotoPath
+      });
+      if (r.error) throw r.error;
+      await carregar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      $('erro-pagina').textContent = erroAmigavel(e); mostra($('erro-pagina'));
+    } finally { $('enviar').disabled = false; $('enviar').textContent = 'Enviar para aprovação'; }
+  });
+
+  async function carregar() {
+    var s = await sb.auth.getSession();
+    if (!s.data.session) { mostra($('form-entrar')); esconde($('area')); esconde($('sair')); return; }
+    uid = s.data.session.user.id;
+    esconde($('form-entrar')); mostra($('sair'));
+    var r = await sb.rpc('meu_embaixador');
+    if (r.error || !r.data) { mostra($('form-entrar')); $('erro-entrar').textContent = erroAmigavel(r.error); mostra($('erro-entrar')); return; }
+    var d = r.data, e = d.embaixador;
+    mostra($('area'));
+    if (!d.usuario) {
+      $('status').className = 'aviso erro'; $('status').textContent = 'Escolha seu @ no app do Sarau (Perfil › Editar perfil) e volte aqui.';
+      esconde($('form-pagina')); return;
+    }
+    // link e números
+    var link = C.site + '/e/?a=' + d.usuario;
+    $('meu-link').textContent = link;
+    if (!C.campoIndicacao) $('nota-contas').textContent = 'Contas indicadas: em breve o app vai perguntar no cadastro quem indicou. Até lá, contamos as visitas da sua página.';
+    $('n-visitas').textContent = d.visitas; $('n-semana').textContent = d.visitas_7d; $('n-contas').textContent = d.contas;
+    // status
+    var st = $('status');
+    if (!e) { st.className = 'aviso espera'; st.textContent = 'Preencha os dados abaixo e envie. Assim que a equipe aprovar, sua página vai ao ar.'; }
+    else if (e.status === 'pendente') { st.className = 'aviso espera'; st.textContent = 'Recebemos! Sua página está em análise pela equipe do Sarau.'; }
+    else if (e.status === 'aprovado') { st.className = 'aviso ok'; st.textContent = 'Sua página está no ar. Compartilhe seu link!'; }
+    else { st.className = 'aviso erro'; st.textContent = 'Sua página não foi aprovada' + (e.motivo ? ': ' + e.motivo : '.') + ' Ajuste e envie de novo.'; }
+    if (e && e.publicado) { mostra($('bloco-link')); $('ver-pagina').href = link; mostra($('ver-pagina')); }
+    else if (e) { mostra($('bloco-link')); esconde($('ver-pagina')); }
+    // formulário
+    $('nome').value = (e && e.nome) || d.nome_perfil || '';
+    var trat = (e && e.tratamento) || 'x';
+    var rb = document.querySelector('input[name=tratamento][value="' + trat + '"]'); if (rb) rb.checked = true;
+    $('instagram').value = e && e.instagram ? '@' + e.instagram : '';
+    $('cidade').value = (e && e.cidade) || '';
+    var gs = (e && e.generos) || [];
+    document.querySelectorAll('input[name=genero]').forEach(function (i) { i.checked = gs.indexOf(i.value) >= 0; });
+    $('recado').value = (e && e.recado) || ''; $('contador').textContent = $('recado').value.length + ' / 280';
+    $('mostrar-lendo').checked = e ? !!e.mostrar_lendo : true;
+    $('outras').value = (e && e.outras_redes) || '';
+    $('autorizo').checked = !!e;
+    fotoPath = e && e.foto_path || null;
+    if (fotoPath) $('foto-previa').src = fotoPublica(fotoPath);
+  }
+
+  carregar();
+})();
+</script>
+</body>
+</html>

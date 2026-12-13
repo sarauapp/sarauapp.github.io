@@ -1,0 +1,17 @@
+// Configuração das páginas de embaixador do Sarau.
+// A chave abaixo é a chave pública (anon) do Supabase, a mesma que vai dentro do app.
+window.SARAU = {
+  supabaseUrl: 'https://xpwmfjmynstnmfshcncu.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhwd21mam15bnN0bm1mc2hjbmN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3NjY2NDAsImV4cCI6MjExMDM0MjY0MH0.8DVYsgYMgPi3Kb3eYZRTfyf5yXXS1sQA_561MbXQPiU',
+  site: 'https://sarauapp.github.io',
+  // Data do lançamento nas lojas: antes dela, os botões mostram "Chega em 20/12".
+  lancamento: '2026-12-20T00:00:00-03:00',
+  // Google Play: o código do embaixador vai junto no link (aparece nos relatórios do Play Console).
+  androidPackage: 'app.sarau.leitura',
+  // App Store: preencha com o "Apple ID" do app (App Store Connect › App Information) e,
+  // para medir downloads por embaixador, o "provider token" (pt) de App Analytics › Campaigns.
+  appleAppId: '',
+  appleProviderToken: '',
+  // Troque para true quando a versão do app com o campo "Algum embaixador te indicou?" estiver nas lojas.
+  campoIndicacao: false
+};
