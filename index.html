@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>
+  // Links de e-mail do Sarau (nova senha, confirmação) chegam aqui com o código depois do #.
+  if (/(access_token|error_code)=/.test(location.hash)) location.replace('nova-senha.html' + location.hash);
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sarau · rede social de leitores</title>

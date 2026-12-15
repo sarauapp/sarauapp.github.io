@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova senha · Sarau</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4D3048">
+<link rel="icon" href="simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --marfim:#FFF8E7; --papel:#FFFDF6; --ameixa:#4D3048; --terracota:#C98262; --suave:#7A6274; --linha:#E7D7B8; --erro:#A63D3D; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+         background:var(--marfim); color:var(--ameixa); font-family:'DM Sans',system-ui,sans-serif; font-size:17px; line-height:1.55; }
+  .cartao { width:min(420px,100%); background:var(--papel); border:1px solid var(--linha); border-radius:20px; padding:32px 26px; text-align:center; }
+  .cartao img { width:56px; height:56px; margin:0 auto 14px; display:block; }
+  h1 { font-family:'Baskervville',Georgia,serif; font-weight:600; font-size:30px; margin:0 0 8px; }
+  p { margin:0 0 18px; color:var(--suave); }
+  form { text-align:left; }
+  label { display:block; font-size:14px; font-weight:500; margin:0 0 6px; }
+  input { width:100%; font:inherit; padding:12px 14px; border:1px solid var(--linha); border-radius:12px; background:#fff; color:var(--ameixa); margin-bottom:14px; }
+  input:focus { outline:2px solid var(--terracota); border-color:transparent; }
+  button { width:100%; font:inherit; font-weight:700; padding:13px; border:0; border-radius:999px; background:var(--ameixa); color:var(--marfim); cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .erro { color:var(--erro); font-size:15px; min-height:1.2em; margin:-4px 0 12px; }
+  .oculto { display:none; }
+</style>
+</head>
+<body>
+<main class="cartao">
+  <img src="simbolo.png" alt="Sarau">
+  <h1 id="titulo">Um instante…</h1>
+  <p id="texto">Abrindo o seu link.</p>
+  <form id="formulario" class="oculto" novalidate>
+    <label for="senha">Nova senha</label>
+    <input id="senha" type="password" autocomplete="new-password" minlength="6" required>
+    <label for="confirma">Repita a nova senha</label>
+    <input id="confirma" type="password" autocomplete="new-password" minlength="6" required>
+    <div class="erro" id="erro" role="alert"></div>
+    <button id="salvar" type="submit">Salvar nova senha</button>
+  </form>
+</main>
+<script src="e/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  var titulo = document.getElementById('titulo');
+  var texto = document.getElementById('texto');
+  var formulario = document.getElementById('formulario');
+  var erro = document.getElementById('erro');
+  var botao = document.getElementById('salvar');
+
+  function mostrar(t, p) { titulo.textContent = t; texto.textContent = p; formulario.classList.add('oculto'); }
+
+  var dados = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var busca = new URLSearchParams(location.search);
+  // tira os códigos da barra de endereço
+  if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+
+  if (dados.get('error') || busca.get('error')) {
+    mostrar('Link expirado', 'Esse link já foi usado ou passou do prazo. No app, toque em "Esqueci a senha" para receber um novo.');
+    return;
+  }
+  var acesso = dados.get('access_token');
+  var renovacao = dados.get('refresh_token');
+  var tipo = dados.get('type');
+  if (!acesso || !renovacao) {
+    mostrar('Link incompleto', 'Abra de novo o link do e-mail do Sarau. Se não funcionar, peça um novo no app em "Esqueci a senha".');
+    return;
+  }
+  if (tipo !== 'recovery') {
+    mostrar('Tudo certo! 💜', 'Seu e-mail foi confirmado. Pode voltar ao app do Sarau e entrar na sua conta.');
+    return;
+  }
+
+  var cliente = supabase.createClient(window.SARAU.supabaseUrl, window.SARAU.supabaseAnonKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+  });
+
+  cliente.auth.setSession({ access_token: acesso, refresh_token: renovacao }).then(function (r) {
+    if (r.error) {
+      mostrar('Link expirado', 'Esse link já foi usado ou passou do prazo. No app, toque em "Esqueci a senha" para receber um novo.');
+      return;
+    }
+    titulo.textContent = 'Nova senha';
+    texto.textContent = 'Escolha a nova senha da sua conta no Sarau.';
+    formulario.classList.remove('oculto');
+    document.getElementById('senha').focus();
+  });
+
+  formulario.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    erro.textContent = '';
+    var senha = document.getElementById('senha').value;
+    var confirma = document.getElementById('confirma').value;
+    if (senha.length < 6) { erro.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+    if (senha !== confirma) { erro.textContent = 'As duas senhas não são iguais.'; return; }
+    botao.disabled = true;
+    botao.textContent = 'Salvando…';
+    cliente.auth.updateUser({ password: senha }).then(function (r) {
+      botao.disabled = false;
+      botao.textContent = 'Salvar nova senha';
+      if (r.error) {
+        erro.textContent = /different|same/i.test(r.error.message)
+          ? 'A nova senha precisa ser diferente da anterior.'
+          : 'Não deu certo. Peça um novo link no app e tente de novo.';
+        return;
+      }
+      cliente.auth.signOut({ scope: 'local' });
+      mostrar('Senha alterada! 💜', 'Agora é só voltar ao app do Sarau e entrar com o seu e-mail e a nova senha.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
