@@ -103,6 +103,7 @@
       card.appendChild(linha);
       if (d.recado) card.appendChild(el('p', '“' + d.recado + '”', 'recado'));
       if (d.outras_redes) card.appendChild(el('p', 'Outras redes: ' + d.outras_redes, 'miudo'));
+      card.appendChild(el('p', (d.email_contato ? 'E-mail: ' + d.email_contato : 'Ainda não confirmou o e-mail') + ' · grupo do WhatsApp: ' + (d.no_grupo_whatsapp == null ? '?' : d.no_grupo_whatsapp ? 'sim' : 'não'), 'miudo'));
       var a = el('div', null, 'acoes');
       if (d.status !== 'aprovado') { var b1 = el('button', 'Aprovar', 'botao'); b1.type = 'button'; b1.onclick = function () { decidir(d.usuario_id, true); }; a.appendChild(b1); }
       if (d.status === 'pendente') { var b2 = el('button', 'Recusar', 'botao claro'); b2.type = 'button'; b2.onclick = function () { decidir(d.usuario_id, false); }; a.appendChild(b2); }

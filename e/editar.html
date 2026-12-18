@@ -29,7 +29,7 @@
 
       <div style="display:flex;flex-direction:column;gap:6px">
         <h1 style="margin:0;font-size:34px;line-height:1.1">Sua página de embaixador(a)</h1>
-        <p style="margin:0">Preencha do seu jeito. A página vai ao ar depois que a equipe do Sarau aprovar.</p>
+        <p style="margin:0">Confirme aqui que você é Leitor(a) Embaixador(a) do Sarau. É por esta página que a gente confirma quem recebe a relíquia de embaixador. A página vai ao ar depois que a equipe do Sarau aprovar.</p>
       </div>
 
       <!-- Entrar -->
@@ -72,7 +72,7 @@
             <div style="display:flex;flex-direction:column;gap:6px">
               <label for="foto" class="botao claro" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;cursor:pointer">Escolher foto</label>
               <input id="foto" type="file" accept="image/jpeg,image/png,image/webp" style="position:absolute;opacity:0;width:1px;height:1px">
-              <p class="miudo" style="font-size:12px">Quadrada, de preferência com o rosto.</p>
+              <p class="miudo" style="font-size:12px">Obrigatória. Quadrada, de preferência com o rosto.</p>
             </div>
           </div>
 
@@ -90,9 +90,23 @@
             </div>
           </fieldset>
 
+          <div class="campo">
+            <label for="email-contato">Seu melhor e-mail para contato (obrigatório)</label>
+            <input id="email-contato" type="email" maxlength="120" autocomplete="email" autocapitalize="none" placeholder="voce@email.com" required>
+            <p class="miudo" style="font-size:12px">É por ele que a equipe do Sarau vai falar com você sobre a relíquia e as novidades dos embaixadores.</p>
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
+            <legend class="legenda" style="padding:0;margin-bottom:8px">Você está no grupo de WhatsApp dos Leitores Embaixadores? (obrigatório)</legend>
+            <div class="opcoes">
+              <label><input type="radio" name="grupo" value="sim"><span>Sim, estou no grupo</span></label>
+              <label><input type="radio" name="grupo" value="nao"><span>Ainda não</span></label>
+            </div>
+          </fieldset>
+
           <div class="dupla">
             <div class="campo">
-              <label for="instagram">Instagram</label>
+              <label for="instagram">Instagram (obrigatório)</label>
               <input id="instagram" type="text" maxlength="31" placeholder="@seuperfil" autocapitalize="none">
             </div>
             <div class="campo">
@@ -122,7 +136,7 @@
           <label class="marcar"><input id="autorizo" type="checkbox" required><span>Autorizo o Sarau a mostrar esses dados e a minha foto na minha página de embaixador(a).</span></label>
 
           <p id="erro-pagina" class="aviso erro escondido" role="alert"></p>
-          <button id="enviar" class="botao" type="submit">Enviar para aprovação</button>
+          <button id="enviar" class="botao" type="submit">Confirmar e enviar</button>
           <p class="miudo" style="text-align:center;margin-top:-6px">Depois de aprovada, cada mudança passa por uma nova aprovação. Enquanto isso, a página continua com a versão anterior.</p>
         </form>
       </div>
@@ -234,8 +248,14 @@
     esconde($('erro-pagina'));
     var nome = $('nome').value.trim();
     if (!nome) { $('erro-pagina').textContent = 'Escreva o nome que vai aparecer na página.'; mostra($('erro-pagina')); return; }
+    if (!fotoNova && !fotoPath) { $('erro-pagina').textContent = 'Escolha uma foto: ela é obrigatória.'; mostra($('erro-pagina')); return; }
+    var emailContato = $('email-contato').value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(emailContato)) { $('erro-pagina').textContent = 'Escreva um e-mail válido para contato.'; mostra($('erro-pagina')); return; }
+    var grupo = document.querySelector('input[name=grupo]:checked');
+    if (!grupo) { $('erro-pagina').textContent = 'Conte se você está no grupo de WhatsApp dos embaixadores.'; mostra($('erro-pagina')); return; }
     if (!$('autorizo').checked) { $('erro-pagina').textContent = 'Marque a autorização para mostrar seus dados.'; mostra($('erro-pagina')); return; }
     var insta = $('instagram').value.trim().replace(/^@/, '').toLowerCase();
+    if (!insta) { $('erro-pagina').textContent = 'O Instagram é obrigatório.'; mostra($('erro-pagina')); return; }
     if (insta && !/^[a-z0-9._]{1,30}$/.test(insta)) { $('erro-pagina').textContent = 'Confira o Instagram: só letras, números, ponto e _.'; mostra($('erro-pagina')); return; }
     $('enviar').disabled = true; $('enviar').textContent = 'Enviando…';
     try {
@@ -255,14 +275,16 @@
         p_recado: $('recado').value.trim() || null,
         p_outras_redes: $('outras').value.trim() || null,
         p_mostrar_lendo: $('mostrar-lendo').checked,
-        p_foto_path: fotoPath
+        p_foto_path: fotoPath,
+        p_email_contato: emailContato,
+        p_no_grupo: grupo.value === 'sim'
       });
       if (r.error) throw r.error;
       await carregar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
       $('erro-pagina').textContent = erroAmigavel(e); mostra($('erro-pagina'));
-    } finally { $('enviar').disabled = false; $('enviar').textContent = 'Enviar para aprovação'; }
+    } finally { $('enviar').disabled = false; $('enviar').textContent = 'Confirmar e enviar'; }
   });
 
   async function carregar() {
@@ -286,7 +308,8 @@
     // status
     var st = $('status');
     if (!e) { st.className = 'aviso espera'; st.textContent = 'Preencha os dados abaixo e envie. Assim que a equipe aprovar, sua página vai ao ar.'; }
-    else if (e.status === 'pendente') { st.className = 'aviso espera'; st.textContent = 'Recebemos! Sua página está em análise pela equipe do Sarau.'; }
+    else if (!e.confirmado_em) { st.className = 'aviso espera'; st.textContent = 'Falta pouco: confirme seu e-mail de contato, o Instagram, a foto e o grupo de WhatsApp abaixo e envie de novo.'; }
+    else if (e.status === 'pendente') { st.className = 'aviso espera'; st.textContent = 'Recebemos sua confirmação! Sua página está em análise pela equipe do Sarau.'; }
     else if (e.status === 'aprovado') { st.className = 'aviso ok'; st.textContent = 'Sua página está no ar. Compartilhe seu link!'; }
     else { st.className = 'aviso erro'; st.textContent = 'Sua página não foi aprovada' + (e.motivo ? ': ' + e.motivo : '.') + ' Ajuste e envie de novo.'; }
     if (e && e.publicado) { mostra($('bloco-link')); $('ver-pagina').href = link; mostra($('ver-pagina')); }
@@ -296,6 +319,10 @@
     var trat = (e && e.tratamento) || 'x';
     var rb = document.querySelector('input[name=tratamento][value="' + trat + '"]'); if (rb) rb.checked = true;
     $('instagram').value = e && e.instagram ? '@' + e.instagram : '';
+    $('email-contato').value = (e && e.email_contato) || (s.data.session.user.email || '');
+    document.querySelectorAll('input[name=grupo]').forEach(function (i) {
+      i.checked = !!e && e.no_grupo_whatsapp != null && i.value === (e.no_grupo_whatsapp ? 'sim' : 'nao');
+    });
     $('cidade').value = (e && e.cidade) || '';
     var gs = (e && e.generos) || [];
     document.querySelectorAll('input[name=genero]').forEach(function (i) { i.checked = gs.indexOf(i.value) >= 0; });
