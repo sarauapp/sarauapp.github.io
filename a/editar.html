@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página do clube anfitrião · Sarau</title>
+<link rel="icon" href="../simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../e/e.css?v=2">
+</head>
+<body>
+<div class="tela">
+  <aside class="painel" aria-hidden="true">
+    <img src="../img/logo-horizontal.png" alt="" style="height:34px;width:auto;align-self:flex-start;background:#FBF4E6;border-radius:10px;padding:6px 10px">
+    <img class="ilustra" src="../img/roda.webp" alt="">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2>Que bom ter o seu clube no Sarau</h2>
+      <p>Monte a página do clube, compartilhe o link e acompanhe quantas pessoas chegaram por ele.</p>
+    </div>
+  </aside>
+
+  <main class="conteudo">
+    <div class="coluna">
+      <div class="topo">
+        <img src="../img/logo-horizontal.png" alt="Sarau">
+        <button id="sair" type="button" class="escondido" style="background:none;border:0;font:inherit;font-size:14px;font-weight:500;color:#8A4A33;cursor:pointer;min-height:44px">Sair</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h1 style="margin:0;font-size:34px;line-height:1.1">Página do clube anfitrião</h1>
+        <p style="margin:0">Se o seu clube é Clube Anfitrião do Sarau, monte aqui a página dele. Você ganha um link para divulgar nas redes do clube, e quem chegar por ele já encontra o clube no app. A página vai ao ar depois que a equipe do Sarau aprovar.</p>
+      </div>
+
+      <!-- Entrar -->
+      <form id="form-entrar" class="escondido" novalidate>
+        <p class="aviso espera" style="margin:0">Entre com a conta do Sarau de quem organiza o clube no app.</p>
+        <div class="campo">
+          <label for="login">E-mail ou @ do Sarau</label>
+          <input id="login" type="text" autocomplete="username" autocapitalize="none" required>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" autocomplete="current-password" required>
+        </div>
+        <p id="erro-entrar" class="aviso erro escondido" role="alert"></p>
+        <button class="botao" type="submit">Entrar</button>
+      </form>
+
+      <!-- Painel do clube -->
+      <div id="area" class="escondido" style="display:flex;flex-direction:column;gap:22px">
+        <p id="status" class="aviso escondido" role="status"></p>
+
+        <section id="bloco-link" class="escondido" style="background:#4D3048;color:#FFF8E7;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+          <p class="rotulo" style="color:#F1E2EC">Link do clube</p>
+          <div class="link-box">
+            <code id="meu-link"></code>
+            <button id="copiar" type="button" class="botao" style="min-height:44px;background:#FFF8E7;color:#4D3048;padding:0 16px">Copiar</button>
+            <button id="compartilhar" type="button" class="botao escondido" style="min-height:44px;background:#C9982F;color:#FFF8E7;padding:0 16px">Compartilhar</button>
+          </div>
+          <div class="numeros">
+            <div><b id="n-visitas">0</b><span>visitas</span></div>
+            <div><b id="n-semana">0</b><span>nos últimos 7 dias</span></div>
+            <div><b id="n-cliques">0</b><span>cliques em baixar</span></div>
+          </div>
+          <p id="nota-contas" style="margin:0;font-size:13px;color:#F1E2EC">Cliques em baixar: quantas vezes alguém tocou em Google Play ou App Store na página do clube.</p>
+          <a id="ver-pagina" href="#" class="escondido" style="color:#FFF8E7;font-weight:700">Ver a página do clube</a>
+        </section>
+
+        <form id="form-pagina" novalidate>
+          <div style="display:flex;gap:16px;align-items:center">
+            <img id="foto-previa" alt="" style="width:88px;height:88px;border-radius:20px;object-fit:cover;background:#EAD9C7;flex:none">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="foto" class="botao claro" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;cursor:pointer">Escolher imagem</label>
+              <input id="foto" type="file" accept="image/jpeg,image/png,image/webp" style="position:absolute;opacity:0;width:1px;height:1px">
+              <p class="miudo" style="font-size:12px">Obrigatória. O logo ou uma imagem quadrada do clube.</p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="clube">Qual é o clube no app</label>
+            <select id="clube" required style="min-height:48px;border:1.5px solid #E6D3BC;border-radius:12px;padding:0 12px;font:inherit;background:#FFFDF7"></select>
+            <p class="miudo" style="font-size:12px">Aparecem os clubes que você organiza no Sarau. Ainda não criou? Crie no app (aba Clubes) e volte aqui.</p>
+          </div>
+
+          <div class="campo">
+            <label for="nome">Nome do clube na página</label>
+            <input id="nome" type="text" maxlength="60" required>
+          </div>
+
+          <div class="campo">
+            <label for="email-contato">Seu melhor e-mail para contato (obrigatório)</label>
+            <input id="email-contato" type="email" maxlength="120" autocomplete="email" autocapitalize="none" placeholder="voce@email.com" required>
+            <p class="miudo" style="font-size:12px">É por ele que a equipe do Sarau vai falar com você sobre o clube.</p>
+          </div>
+
+          <div class="dupla">
+            <div class="campo">
+              <label for="instagram">Instagram do clube (obrigatório)</label>
+              <input id="instagram" type="text" maxlength="31" placeholder="@seuclube" autocapitalize="none">
+            </div>
+            <div class="campo">
+              <label for="cidade">Cidade</label>
+              <input id="cidade" type="text" maxlength="60" placeholder="Cidade, UF">
+            </div>
+          </div>
+
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend class="legenda" style="padding:0;margin-bottom:8px">O que o clube lê (até 3)</legend>
+            <div id="generos" class="opcoes"></div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="recado">Sobre o clube</label>
+            <textarea id="recado" rows="4" maxlength="400" placeholder="Como funciona o clube, quando são os encontros, quem pode entrar"></textarea>
+            <p id="contador" class="miudo" style="text-align:right;font-size:12px">0 / 400</p>
+          </div>
+
+          <div class="campo">
+            <label for="organizador">Sobre quem organiza o clube</label>
+            <textarea id="organizador" rows="3" maxlength="280" placeholder="Quem é você, há quanto tempo lê e organiza clubes, o que te move"></textarea>
+            <p class="miudo" style="font-size:12px">Aparece na página junto com o seu nome e a foto do seu perfil no Sarau.</p>
+          </div>
+
+          <label class="marcar"><input id="mostrar-lendo" type="checkbox" checked><span>Mostrar na página o livro que o clube está lendo agora no app</span></label>
+
+          <div class="campo">
+            <label for="outras">Outras redes do clube (opcional)</label>
+            <input id="outras" type="text" maxlength="120" placeholder="TikTok, YouTube ou blog">
+          </div>
+
+          <label class="marcar"><input id="autorizo" type="checkbox" required><span>Autorizo o Sarau a mostrar esses dados, a imagem do clube e o meu nome e foto do perfil na página do clube.</span></label>
+
+          <p id="erro-pagina" class="aviso erro escondido" role="alert"></p>
+          <button id="enviar" class="botao" type="submit">Confirmar e enviar</button>
+          <p class="miudo" style="text-align:center;margin-top:-6px">Depois de aprovada, cada mudança passa por uma nova aprovação. Enquanto isso, a página continua com a versão anterior.</p>
+        </form>
+      </div>
+
+      <footer class="rodape">
+        <p style="margin:0">Sarau · rede social de leitores</p>
+        <p style="margin:0"><a href="../privacidade.html">Privacidade</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../e/config.js"></script>
+<script>
+(function () {
+  var C = window.SARAU;
+  var sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+  var GENEROS = [['thriller', 'Thriller'], ['romance', 'Romance'], ['fantasia', 'Fantasia'], ['classicos', 'Clássicos'],
+    ['terror', 'Terror'], ['nao-ficcao', 'Não ficção'], ['poesia', 'Poesia'], ['ficcao-cientifica', 'Ficção científica'],
+    ['jovem-adulto', 'Jovem adulto'], ['nacionais', 'Autores nacionais'], ['hq', 'HQ e mangá'], ['cristaos', 'Cristãos']];
+  var $ = function (id) { return document.getElementById(id); };
+  var mostra = function (el) { el.classList.remove('escondido'); };
+  var esconde = function (el) { el.classList.add('escondido'); };
+  var fotoPath = null, fotoNova = null, uid = null;
+
+  // gêneros
+  GENEROS.forEach(function (g) {
+    var l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
+    i.type = 'checkbox'; i.name = 'genero'; i.value = g[0]; s.textContent = g[1];
+    i.addEventListener('change', function () {
+      var marcados = document.querySelectorAll('input[name=genero]:checked');
+      if (marcados.length > 3) i.checked = false;
+    });
+    l.appendChild(i); l.appendChild(s); $('generos').appendChild(l);
+  });
+  $('recado').addEventListener('input', function () { $('contador').textContent = $('recado').value.length + ' / 400'; });
+
+  function erroAmigavel(e) {
+    var m = (e && (e.message || e.erro)) || '';
+    if (/Entre com sua conta|JWT/.test(m)) return 'Sua sessão expirou. Entre de novo.';
+    if (/Escolha seu @/.test(m)) return 'Escolha seu @ no app do Sarau antes de criar a página.';
+    if (/clube que você organiza/.test(m)) return 'Escolha um clube que você organiza no app.';
+    if (/instagram/.test(m)) return 'Confira o Instagram: só letras, números, ponto e _.';
+    return m && m.length < 140 ? m : 'Não deu certo agora. Tente de novo em instantes.';
+  }
+
+  // entrar
+  $('form-entrar').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var login = $('login').value.trim(), senha = $('senha').value;
+    esconde($('erro-entrar'));
+    if (!login || !senha) { $('erro-entrar').textContent = 'Preencha o e-mail (ou @) e a senha.'; mostra($('erro-entrar')); return; }
+    var botao = ev.submitter || this.querySelector('button'); botao.disabled = true;
+    try {
+      if (login.indexOf('@') > 0 && login.indexOf('.') > 0) {
+        var r = await sb.auth.signInWithPassword({ email: login, password: senha });
+        if (r.error) throw new Error('E-mail ou senha incorretos.');
+      } else {
+        var resp = await fetch(C.supabaseUrl + '/functions/v1/entrar-com-usuario', {
+          method: 'POST',
+          headers: { 'apikey': C.supabaseAnonKey, 'Authorization': 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usuario: login.replace(/^@/, ''), senha: senha })
+        });
+        var corpo = await resp.json().catch(function () { return {}; });
+        if (!resp.ok || !corpo.access_token) throw new Error(corpo.erro || 'Usuário ou senha incorretos.');
+        var s = await sb.auth.setSession({ access_token: corpo.access_token, refresh_token: corpo.refresh_token });
+        if (s.error) throw s.error;
+      }
+      $('senha').value = '';
+      await carregar();
+    } catch (e) {
+      $('erro-entrar').textContent = erroAmigavel(e); mostra($('erro-entrar'));
+    } finally { botao.disabled = false; }
+  });
+
+  // ao escolher o clube, sugere o nome dele (se o campo estiver vazio)
+  $('clube').addEventListener('change', function () {
+    var o = this.options[this.selectedIndex];
+    if (this.value && !$('nome').value.trim()) $('nome').value = o.textContent.replace(/ \(\d+ membros?\)$/, '');
+  });
+  $('sair').addEventListener('click', async function () { await sb.auth.signOut(); location.reload(); });
+
+  // compartilhar (celular)
+  if (navigator.share) {
+    mostra($('compartilhar'));
+    $('compartilhar').addEventListener('click', function () {
+      navigator.share({ title: 'Nosso clube no Sarau', text: 'Vem ler com o nosso clube no Sarau!', url: $('meu-link').textContent }).catch(function () {});
+    });
+  }
+
+  // copiar link
+  $('copiar').addEventListener('click', function () {
+    var t = $('meu-link').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      $('copiar').textContent = 'Copiado!'; setTimeout(function () { $('copiar').textContent = 'Copiar'; }, 2000);
+    }).catch(function () { window.prompt('Copie o seu link:', t); });
+  });
+
+  // foto: reduz para 640 px antes de enviar
+  $('foto').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { alert('Use uma foto JPG, PNG ou WEBP.'); return; }
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var lado = Math.min(img.width, img.height), c = document.createElement('canvas');
+      c.width = c.height = Math.min(640, lado);
+      c.getContext('2d').drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, c.width, c.height);
+      c.toBlob(function (blob) { fotoNova = blob; $('foto-previa').src = URL.createObjectURL(blob); }, 'image/jpeg', 0.86);
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
+
+  function fotoPublica(path) {
+    return C.supabaseUrl + '/storage/v1/object/public/embaixadores/' + path.split('/').map(encodeURIComponent).join('/');
+  }
+
+  // salvar
+  $('form-pagina').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    esconde($('erro-pagina'));
+    var nome = $('nome').value.trim();
+    if (!nome) { $('erro-pagina').textContent = 'Escreva o nome que vai aparecer na página.'; mostra($('erro-pagina')); return; }
+    if (!$('clube').value) { $('erro-pagina').textContent = 'Escolha o clube do app que vai aparecer na página.'; mostra($('erro-pagina')); return; }
+    if (!fotoNova && !fotoPath) { $('erro-pagina').textContent = 'Escolha uma imagem do clube: ela é obrigatória.'; mostra($('erro-pagina')); return; }
+    var emailContato = $('email-contato').value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(emailContato)) { $('erro-pagina').textContent = 'Escreva um e-mail válido para contato.'; mostra($('erro-pagina')); return; }
+    if (!$('autorizo').checked) { $('erro-pagina').textContent = 'Marque a autorização para mostrar seus dados.'; mostra($('erro-pagina')); return; }
+    var insta = $('instagram').value.trim().replace(/^@/, '').toLowerCase();
+    if (!insta) { $('erro-pagina').textContent = 'O Instagram é obrigatório.'; mostra($('erro-pagina')); return; }
+    if (insta && !/^[a-z0-9._]{1,30}$/.test(insta)) { $('erro-pagina').textContent = 'Confira o Instagram: só letras, números, ponto e _.'; mostra($('erro-pagina')); return; }
+    $('enviar').disabled = true; $('enviar').textContent = 'Enviando…';
+    try {
+      if (fotoNova) {
+        var caminho = uid + '/clube-' + Date.now() + '.jpg';
+        var up = await sb.storage.from('embaixadores').upload(caminho, fotoNova, { contentType: 'image/jpeg', upsert: true });
+        if (up.error) throw new Error('Não conseguimos enviar a imagem. Tente outra.');
+        fotoPath = caminho; fotoNova = null;
+      }
+      var generos = Array.prototype.map.call(document.querySelectorAll('input[name=genero]:checked'), function (i) { return i.value; });
+      var r = await sb.rpc('salvar_anfitriao', {
+        p_clube_id: $('clube').value,
+        p_nome: nome,
+        p_instagram: insta || null,
+        p_cidade: $('cidade').value.trim() || null,
+        p_generos: generos,
+        p_recado: $('recado').value.trim() || null,
+        p_outras_redes: $('outras').value.trim() || null,
+        p_mostrar_lendo: $('mostrar-lendo').checked,
+        p_foto_path: fotoPath,
+        p_email_contato: emailContato,
+        p_organizador_sobre: $('organizador').value.trim() || null
+      });
+      if (r.error) throw r.error;
+      await carregar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      $('erro-pagina').textContent = erroAmigavel(e); mostra($('erro-pagina'));
+    } finally { $('enviar').disabled = false; $('enviar').textContent = 'Confirmar e enviar'; }
+  });
+
+  async function carregar() {
+    var s = await sb.auth.getSession();
+    if (!s.data.session) { mostra($('form-entrar')); esconde($('area')); esconde($('sair')); return; }
+    uid = s.data.session.user.id;
+    esconde($('form-entrar')); mostra($('sair'));
+    var r = await sb.rpc('meu_anfitriao');
+    if (r.error || !r.data) { mostra($('form-entrar')); $('erro-entrar').textContent = erroAmigavel(r.error); mostra($('erro-entrar')); return; }
+    var d = r.data, e = d.anfitriao;
+    mostra($('area'));
+    if (!d.usuario) {
+      $('status').className = 'aviso erro'; $('status').textContent = 'Escolha seu @ no app do Sarau (Perfil › Editar perfil) e volte aqui.';
+      esconde($('form-pagina')); return;
+    }
+    // link e números
+    var link = C.site + '/a/?c=' + d.usuario;
+    $('meu-link').textContent = link;
+    $('nota-contas').textContent = 'Cliques em baixar: quantas vezes alguém tocou em Google Play ou App Store na página do clube.';
+    $('n-visitas').textContent = d.visitas; $('n-semana').textContent = d.visitas_7d; $('n-cliques').textContent = d.cliques;
+    // clubes que a pessoa organiza
+    var sel = $('clube'); sel.textContent = '';
+    var clubes = d.clubes || [];
+    var vazio = document.createElement('option'); vazio.value = ''; vazio.textContent = clubes.length ? 'Escolha o clube' : 'Você ainda não organiza nenhum clube no app';
+    sel.appendChild(vazio);
+    clubes.forEach(function (c) {
+      var o = document.createElement('option'); o.value = c.id;
+      o.textContent = c.nome + ' (' + c.membros + (c.membros === 1 ? ' membro' : ' membros') + ')';
+      sel.appendChild(o);
+    });
+    if (e && e.clube_id) sel.value = e.clube_id;
+    else if (clubes.length === 1) sel.value = clubes[0].id;
+    // status
+    var st = $('status');
+    if (!e) { st.className = 'aviso espera'; st.textContent = 'Preencha os dados do clube e envie. Assim que a equipe aprovar, a página vai ao ar.'; }
+    else if (e.status === 'pendente') { st.className = 'aviso espera'; st.textContent = 'Recebemos! A página do clube está em análise pela equipe do Sarau.'; }
+    else if (e.status === 'aprovado') { st.className = 'aviso ok'; st.textContent = 'A página do clube está no ar. Compartilhe o link!'; }
+    else { st.className = 'aviso erro'; st.textContent = 'A página não foi aprovada' + (e.motivo ? ': ' + e.motivo : '.') + ' Ajuste e envie de novo.'; }
+    if (e && e.publicado) { mostra($('bloco-link')); $('ver-pagina').href = link; mostra($('ver-pagina')); }
+    else if (e) { mostra($('bloco-link')); esconde($('ver-pagina')); }
+    // formulário
+    $('nome').value = (e && e.nome) || '';
+    $('instagram').value = e && e.instagram ? '@' + e.instagram : '';
+    $('email-contato').value = (e && e.email_contato) || (s.data.session.user.email || '');
+    $('cidade').value = (e && e.cidade) || '';
+    var gs = (e && e.generos) || [];
+    document.querySelectorAll('input[name=genero]').forEach(function (i) { i.checked = gs.indexOf(i.value) >= 0; });
+    $('recado').value = (e && e.recado) || ''; $('contador').textContent = $('recado').value.length + ' / 400';
+    $('mostrar-lendo').checked = e ? !!e.mostrar_lendo : true;
+    $('outras').value = (e && e.outras_redes) || '';
+    $('organizador').value = (e && e.organizador_sobre) || '';
+    $('autorizo').checked = !!e;
+    fotoPath = e && e.foto_path || null;
+    if (fotoPath) $('foto-previa').src = fotoPublica(fotoPath);
+  }
+
+  carregar();
+})();
+</script>
+</body>
+</html>

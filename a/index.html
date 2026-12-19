@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clube Anfitrião do Sarau</title>
+<meta name="description" content="Vem ler com o nosso clube no Sarau, a rede social de leitores.">
+<meta property="og:title" content="Vem ler com o nosso clube no Sarau">
+<meta property="og:description" content="Entre no nosso clube do livro no Sarau. É grátis.">
+<meta property="og:image" content="https://sarauapp.github.io/img/mesmo-capitulo.webp">
+<link rel="icon" href="../simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../e/e.css?v=2">
+</head>
+<body>
+<div class="tela">
+  <aside class="painel" aria-hidden="true">
+    <img src="../img/logo-horizontal.png" alt="" style="height:34px;width:auto;align-self:flex-start;background:#FBF4E6;border-radius:10px;padding:6px 10px">
+    <img class="ilustra" src="../img/roda.webp" alt="">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2>Clubes do livro se encontram no Sarau</h2>
+      <p>Estante, clubes do livro, desafios e conversa boa sobre livros, tudo num lugar só.</p>
+      <p class="rodape-painel">Grátis para Android e iPhone</p>
+    </div>
+  </aside>
+
+  <main class="conteudo">
+    <div class="coluna">
+      <div class="topo">
+        <img src="../img/logo-horizontal.png" alt="Sarau">
+        <a href="../">Conheça o Sarau</a>
+      </div>
+
+      <p id="carregando" class="miudo" style="text-align:center;padding:40px 0">Abrindo a página…</p>
+
+      <div id="nao-achou" class="escondido cartao" style="text-align:center;display:flex;flex-direction:column;gap:10px">
+        <h1 style="margin:0;font-size:30px">Página não encontrada</h1>
+        <p style="margin:0">Esse link de clube não existe ou ainda está em aprovação.</p>
+        <p style="margin:0"><a href="../">Conheça o Sarau</a></p>
+      </div>
+
+      <div id="pagina" class="escondido" style="display:flex;flex-direction:column;gap:26px">
+        <section class="perfil">
+          <img id="foto" class="foto escondido" alt="" style="border-radius:24px">
+          <p class="selo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+            <span id="selo">Clube Anfitrião do Sarau</span>
+          </p>
+          <h1 id="nome"></h1>
+          <p id="sub" class="miudo" style="font-size:15px"></p>
+          <ul id="generos" class="etiquetas"></ul>
+        </section>
+
+        <section id="bloco-recado" class="cartao escondido" style="display:flex;flex-direction:column;gap:10px">
+          <p class="rotulo">Sobre o clube</p>
+          <p id="recado" class="recado"></p>
+        </section>
+
+        <section id="bloco-org" class="cartao escondido" style="display:flex;gap:14px;align-items:flex-start">
+          <img id="org-foto" alt="" class="escondido" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:#EAD9C7">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <p class="rotulo">Quem organiza</p>
+            <p id="org-nome" class="serifa" style="margin:0;font-size:20px;line-height:1.2"></p>
+            <p id="org-arroba" class="miudo" style="font-size:14px"></p>
+            <p id="org-sobre" style="margin:4px 0 0"></p>
+          </div>
+        </section>
+
+        <section id="bloco-lendo" class="cartao lendo escondido">
+          <img id="capa" alt="" class="escondido">
+          <div id="sem-capa" class="sem-capa escondido" aria-hidden="true"></div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <p class="rotulo">O clube está lendo</p>
+            <p id="livro" class="serifa" style="margin:0;font-size:20px;line-height:1.2"></p>
+            <p id="autor" class="miudo" style="font-size:14px"></p>
+          </div>
+        </section>
+
+        <section class="chamada">
+          <h2 id="chamada-titulo">Vem ler com a gente no Sarau</h2>
+          <p id="chamada-texto">Baixe o app, crie sua conta e procure o nosso clube na aba Clubes. É grátis.</p>
+          <a id="play" class="loja play" href="#">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>
+            <span>Baixar no Google Play</span></a>
+          <a id="apple" class="loja apple" href="#">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            <span>Baixar na App Store</span></a>
+          <button id="compartilhar" type="button" class="loja escondido" style="margin-top:6px;border:0;cursor:pointer;font:inherit;background:#C9982F;color:#FFF8E7">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            <span>Compartilhar este clube</span></button>
+        </section>
+
+        <section class="recursos">
+          <h2>O que você encontra no Sarau</h2>
+          <div class="recurso"><img src="../img/leitora.webp" alt=""><p><strong>Sua estante</strong>Lidos, lendo, quero ler e sua meta do ano. Traga seus livros do Skoob, Kindle ou Maratona.</p></div>
+          <div class="recurso"><img src="../img/roda.webp" alt=""><p><strong>Clubes do livro</strong>Leia junto, com cronograma por etapas e roda de conversa.</p></div>
+          <div class="recurso"><img src="../img/checkin.webp" alt=""><p><strong>Desafios e jornadas</strong>Metas de leitura em grupo, com lacres e relíquias para colecionar.</p></div>
+        </section>
+      </div>
+
+      <footer class="rodape">
+        <p style="margin:0">Sarau · rede social de leitores</p>
+        <p style="margin:0"><a href="../privacidade.html">Privacidade</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../e/config.js"></script>
+<script>
+(function () {
+  var C = window.SARAU;
+  var GENEROS = { 'thriller': 'Thriller', 'romance': 'Romance', 'fantasia': 'Fantasia', 'classicos': 'Clássicos',
+    'terror': 'Terror', 'nao-ficcao': 'Não ficção', 'poesia': 'Poesia', 'ficcao-cientifica': 'Ficção científica',
+    'jovem-adulto': 'Jovem adulto', 'nacionais': 'Autores nacionais', 'hq': 'HQ e mangá', 'cristaos': 'Cristãos' };
+  var $ = function (id) { return document.getElementById(id); };
+  var mostra = function (el) { el.classList.remove('escondido'); };
+
+  var param = new URLSearchParams(location.search).get('c') || '';
+  var usuario = param.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_.]/g, '').slice(0, 20);
+
+  function rpc(nome, corpo) {
+    return fetch(C.supabaseUrl + '/rest/v1/rpc/' + nome, {
+      method: 'POST', keepalive: nome.indexOf('registrar_') === 0,
+      headers: { 'apikey': C.supabaseAnonKey, 'Authorization': 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify(corpo)
+    }).then(function (r) { if (!r.ok) throw new Error('falhou'); return r.status === 204 ? null : r.json(); });
+  }
+
+  function desliga(a, texto) {
+    a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+    a.querySelector('span').textContent = texto;
+  }
+  function lojas() {
+    var play = $('play'), apple = $('apple');
+    var ref = encodeURIComponent('utm_source=clube&utm_medium=site&utm_campaign=clube-' + usuario);
+    if (C.downloadLiberado) {
+      play.href = 'https://play.google.com/store/apps/details?id=' + C.androidPackage + '&referrer=' + ref;
+      if (C.appleAppId) {
+        apple.href = 'https://apps.apple.com/br/app/id' + C.appleAppId +
+          (C.appleProviderToken ? '?pt=' + encodeURIComponent(C.appleProviderToken) + '&ct=' + encodeURIComponent('clube-' + usuario) + '&mt=8' : '');
+      } else { desliga(apple, 'App Store · em breve'); }
+      [[play, 'play'], [apple, 'apple']].forEach(function (par) {
+        par[0].addEventListener('click', function () {
+          if (!par[0].getAttribute('href')) return;
+          rpc('registrar_clique_anfitriao', { p_usuario: usuario, p_loja: par[1] }).catch(function () {});
+        });
+      });
+    } else {
+      desliga(play, 'Google Play · chega em 20/12');
+      desliga(apple, 'App Store · chega em 20/12');
+    }
+  }
+
+  if (!usuario) { $('carregando').classList.add('escondido'); mostra($('nao-achou')); return; }
+
+  rpc('anfitriao_publico', { p_usuario: usuario }).then(function (dados) {
+    $('carregando').classList.add('escondido');
+    if (!dados || !dados.pagina) { mostra($('nao-achou')); return; }
+    var p = dados.pagina, clube = dados.clube || {};
+    document.title = (p.nome || clube.nome || 'Clube') + ' · Clube Anfitrião do Sarau';
+    $('nome').textContent = p.nome || clube.nome || 'Clube do livro';
+    var sub = [];
+    if (p.instagram) sub.push('@' + p.instagram);
+    if (p.cidade) sub.push(p.cidade);
+    if (clube.membros) sub.push(clube.membros + (clube.membros === 1 ? ' membro' : ' membros') + ' no app');
+    $('sub').textContent = sub.join(' · ');
+    if (p.foto_path) {
+      $('foto').src = C.supabaseUrl + '/storage/v1/object/public/embaixadores/' + p.foto_path.split('/').map(encodeURIComponent).join('/');
+      $('foto').alt = 'Imagem do clube ' + (p.nome || '');
+      mostra($('foto'));
+    }
+    (p.generos || []).forEach(function (g) {
+      if (!GENEROS[g]) return;
+      var li = document.createElement('li'); li.textContent = GENEROS[g]; $('generos').appendChild(li);
+    });
+    if (p.recado) { $('recado').textContent = p.recado; mostra($('bloco-recado')); }
+    if (dados.lendo && dados.lendo.titulo) {
+      $('livro').textContent = dados.lendo.titulo;
+      $('autor').textContent = (dados.lendo.autores || []).join(', ');
+      if (dados.lendo.capa && /^https:\/\//.test(dados.lendo.capa)) {
+        $('capa').src = dados.lendo.capa; $('capa').alt = 'Capa de ' + dados.lendo.titulo; mostra($('capa'));
+      } else { mostra($('sem-capa')); }
+      mostra($('bloco-lendo'));
+    }
+    var org = dados.organizador || {};
+    if (org.nome) {
+      $('org-nome').textContent = org.nome;
+      $('org-arroba').textContent = '@' + org.usuario + ' no Sarau';
+      if (org.sobre) $('org-sobre').textContent = org.sobre; else $('org-sobre').classList.add('escondido');
+      if (org.avatar && /^https:\/\//.test(org.avatar)) { $('org-foto').src = org.avatar; $('org-foto').alt = 'Foto de ' + org.nome; mostra($('org-foto')); }
+      mostra($('bloco-org'));
+    }
+    // compartilhar a página do clube
+    var botao = $('compartilhar');
+    botao.addEventListener('click', function () {
+      var url = C.site + '/a/?c=' + usuario;
+      if (navigator.share) { navigator.share({ title: document.title, text: 'Vem ler com a gente no Sarau!', url: url }).catch(function () {}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
+        botao.querySelector('span').textContent = 'Link copiado!';
+        setTimeout(function () { botao.querySelector('span').textContent = 'Compartilhar este clube'; }, 2000);
+      }).catch(function () { window.prompt('Copie o link do clube:', url); });
+    });
+    mostra(botao);
+    if (clube.nome) {
+      $('chamada-texto').textContent = 'Baixe o app, crie sua conta e procure “' + clube.nome + '” na aba Clubes. É grátis.';
+    }
+    lojas();
+    mostra($('pagina'));
+
+    var chave = 'sarau-visita-clube-' + usuario, ja = false;
+    try { ja = sessionStorage.getItem(chave) === '1'; } catch (e) {}
+    if (!ja) {
+      rpc('registrar_visita_anfitriao', { p_usuario: usuario }).catch(function () {});
+      try { sessionStorage.setItem(chave, '1'); } catch (e) {}
+    }
+  }).catch(function () {
+    $('carregando').textContent = 'Não conseguimos abrir a página agora. Tente de novo em instantes.';
+  });
+})();
+</script>
+</body>
+</html>

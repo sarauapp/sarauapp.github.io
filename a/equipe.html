@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clubes anfitriões · Equipe do Sarau</title>
+<link rel="icon" href="../simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../e/e.css?v=2">
+<style>
+.lista{display:flex;flex-direction:column;gap:14px}
+.item{display:flex;flex-direction:column;gap:10px}
+.item header{display:flex;gap:12px;align-items:center}
+.item header img{width:56px;height:56px;border-radius:14px;object-fit:cover;background:#EAD9C7;flex:none}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.acoes .botao{min-height:44px;font-size:14px;padding:0 14px}
+.etq{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.etq.pendente{background:#F6E7C9;color:#5A3F12}.etq.aprovado{background:#E3EEDD;color:#2F4A2A}.etq.recusado{background:#F6D9D3;color:#6E2418}
+.coluna{max-width:720px}
+</style>
+</head>
+<body>
+<main class="conteudo">
+  <div class="coluna">
+    <div class="topo">
+      <img src="../img/logo-horizontal.png" alt="Sarau">
+      <button id="sair" type="button" class="escondido" style="background:none;border:0;font:inherit;font-size:14px;color:#8A4A33;cursor:pointer;min-height:44px">Sair</button>
+    </div>
+    <h1 style="margin:0;font-size:34px">Clubes anfitriões</h1>
+    <p class="miudo"><a href="../e/equipe.html" style="color:#8A4A33">Embaixadores →</a></p>
+
+    <form id="form-entrar" class="escondido" novalidate>
+      <div class="campo"><label for="login">E-mail ou @ do Sarau</label><input id="login" type="text" autocomplete="username" autocapitalize="none"></div>
+      <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password"></div>
+      <p id="erro" class="aviso erro escondido" role="alert"></p>
+      <button class="botao" type="submit">Entrar</button>
+    </form>
+
+    <p id="resumo" class="miudo escondido"></p>
+    <div id="lista" class="lista"></div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../e/config.js"></script>
+<script>
+(function () {
+  var C = window.SARAU, sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+  var $ = function (id) { return document.getElementById(id); };
+    function el(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
+  function foto(path) { return C.supabaseUrl + '/storage/v1/object/public/embaixadores/' + path.split('/').map(encodeURIComponent).join('/'); }
+
+  $('form-entrar').addEventListener('submit', async function (ev) {
+    ev.preventDefault(); $('erro').classList.add('escondido');
+    var login = $('login').value.trim(), senha = $('senha').value;
+    try {
+      if (login.indexOf('@') > 0) {
+        var r = await sb.auth.signInWithPassword({ email: login, password: senha }); if (r.error) throw new Error('E-mail ou senha incorretos.');
+      } else {
+        var resp = await fetch(C.supabaseUrl + '/functions/v1/entrar-com-usuario', { method: 'POST',
+          headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usuario: login.replace(/^@/, ''), senha: senha }) });
+        var c = await resp.json().catch(function () { return {}; });
+        if (!resp.ok || !c.access_token) throw new Error(c.erro || 'Usuário ou senha incorretos.');
+        await sb.auth.setSession({ access_token: c.access_token, refresh_token: c.refresh_token });
+      }
+      $('senha').value = ''; carregar();
+    } catch (e) { $('erro').textContent = e.message; $('erro').classList.remove('escondido'); }
+  });
+  $('sair').addEventListener('click', async function () { await sb.auth.signOut(); location.reload(); });
+
+  async function decidir(id, aprovar) {
+    var motivo = null;
+    if (!aprovar) { motivo = window.prompt('Motivo (aparece para a pessoa, opcional):', ''); if (motivo === null) return; }
+    var r = await sb.rpc('decidir_anfitriao', { p_usuario_id: id, p_aprovar: aprovar, p_motivo: motivo });
+    if (r.error) alert(r.error.message); carregar();
+  }
+  async function tirar(id) {
+    if (!window.confirm('Tirar esta página do ar?')) return;
+    var r = await sb.rpc('despublicar_anfitriao', { p_usuario_id: id }); if (r.error) alert(r.error.message); carregar();
+  }
+
+  async function carregar() {
+    var s = await sb.auth.getSession();
+    if (!s.data.session) { $('form-entrar').classList.remove('escondido'); return; }
+    $('form-entrar').classList.add('escondido'); $('sair').classList.remove('escondido');
+    var r = await sb.rpc('anfitrioes_para_equipe');
+    var lista = $('lista'); lista.textContent = '';
+    if (r.error) { lista.appendChild(el('p', 'Esta conta não é da equipe do Sarau.', 'aviso erro')); return; }
+    var dados = r.data || [], pend = dados.filter(function (d) { return d.status === 'pendente'; }).length;
+    var soma = function (k) { return dados.reduce(function (t, d) { return t + (d[k] || 0); }, 0); };
+    $('resumo').textContent = dados.length + ' clubes · ' + pend + ' esperando aprovação · ' + soma('visitas') + ' visitas · ' +
+      (soma('cliques_play') + soma('cliques_apple')) + ' cliques em baixar'; $('resumo').classList.remove('escondido');
+    dados.forEach(function (d) {
+      var card = el('section', null, 'cartao item');
+      var h = el('header'); var img = el('img'); img.alt = '';
+      if (d.foto_path) img.src = foto(d.foto_path);
+      var t = el('div'); t.appendChild(el('strong', d.nome)); t.appendChild(document.createElement('br'));
+      t.appendChild(el('span', 'organiza: ' + (d.organizador || '') + ' (@' + d.usuario + ')' + (d.instagram ? ' · insta @' + d.instagram : '') + (d.cidade ? ' · ' + d.cidade : ''), 'miudo'));
+      h.appendChild(img); h.appendChild(t); card.appendChild(h);
+      var linha = el('p', null, 'miudo'); linha.appendChild(el('span', d.status, 'etq ' + d.status));
+      linha.appendChild(document.createTextNode('  ' + (d.clube ? 'clube no app: ' + d.clube.nome + ' (' + d.clube.membros + ' membros)' : 'sem clube no app') +
+        ' · ' + (d.generos || []).join(', ') + (d.publicado ? ' · no ar' : '')));
+      card.appendChild(linha);
+      var n = el('p', d.visitas + ' visitas (' + d.visitas_7d + ' em 7 dias) · ' + d.cliques_play + ' cliques no Google Play · ' + d.cliques_apple + ' na App Store', 'miudo');
+      n.style.fontWeight = '700'; card.appendChild(n);
+      if (d.recado) card.appendChild(el('p', d.recado, 'recado'));
+      if (d.organizador_sobre) card.appendChild(el('p', 'Quem organiza: ' + d.organizador_sobre, 'miudo'));
+      if (d.outras_redes) card.appendChild(el('p', 'Outras redes: ' + d.outras_redes, 'miudo'));
+      card.appendChild(el('p', 'E-mail: ' + (d.email_contato || '—'), 'miudo'));
+      var a = el('div', null, 'acoes');
+      if (d.status !== 'aprovado') { var b1 = el('button', 'Aprovar', 'botao'); b1.type = 'button'; b1.onclick = function () { decidir(d.usuario_id, true); }; a.appendChild(b1); }
+      if (d.status === 'pendente') { var b2 = el('button', 'Recusar', 'botao claro'); b2.type = 'button'; b2.onclick = function () { decidir(d.usuario_id, false); }; a.appendChild(b2); }
+      if (d.publicado) {
+        var ver = el('a', 'Ver página', 'botao claro'); ver.href = 'index.html?c=' + encodeURIComponent(d.usuario); ver.target = '_blank';
+        ver.style.cssText = 'display:inline-flex;align-items:center;text-decoration:none'; a.appendChild(ver);
+        var b3 = el('button', 'Tirar do ar', 'botao claro'); b3.type = 'button'; b3.onclick = function () { tirar(d.usuario_id); }; a.appendChild(b3);
+      }
+      card.appendChild(a); lista.appendChild(card);
+    });
+    if (!dados.length) lista.appendChild(el('p', 'Nenhum clube enviou a página ainda.', 'miudo'));
+  }
+  carregar();
+})();
+</script>
+</body>
+</html>
