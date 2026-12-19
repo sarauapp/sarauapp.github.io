@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clube Anfitrião do Sarau</title>
+<title>Clube Anfitrião do Sarau de Natal</title>
 <meta name="description" content="Vem ler com o nosso clube no Sarau, a rede social de leitores.">
 <meta property="og:title" content="Vem ler com o nosso clube no Sarau">
 <meta property="og:description" content="Entre no nosso clube do livro no Sarau. É grátis.">
@@ -44,7 +44,7 @@
           <img id="foto" class="foto escondido" alt="" style="border-radius:24px">
           <p class="selo">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
-            <span id="selo">Clube Anfitrião do Sarau</span>
+            <span id="selo">Clube Anfitrião do Sarau de Natal</span>
           </p>
           <h1 id="nome"></h1>
           <p id="sub" class="miudo" style="font-size:15px"></p>
@@ -158,7 +158,7 @@
     $('carregando').classList.add('escondido');
     if (!dados || !dados.pagina) { mostra($('nao-achou')); return; }
     var p = dados.pagina, clube = dados.clube || {};
-    document.title = (p.nome || clube.nome || 'Clube') + ' · Clube Anfitrião do Sarau';
+    document.title = (p.nome || clube.nome || 'Clube') + ' · Clube Anfitrião do Sarau de Natal';
     $('nome').textContent = p.nome || clube.nome || 'Clube do livro';
     var sub = [];
     if (p.instagram) sub.push('@' + p.instagram);
