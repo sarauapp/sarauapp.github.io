@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estatísticas · Equipe do Sarau</title>
+<link rel="icon" href="../simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="e.css?v=2">
+<style>
+.coluna{max-width:860px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.numero{background:#FFF9EE;border:1.5px solid #E6D3BC;border-radius:16px;padding:14px 16px}
+.numero span{display:block;font-size:13px;color:#6B4E66}
+.numero strong{display:block;font-family:'Baskervville',serif;font-size:32px;color:#4D3048;line-height:1.2}
+.grafico{background:#FFF9EE;border:1.5px solid #E6D3BC;border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.grafico svg{width:100%;height:auto;display:block}
+.legenda{display:flex;gap:16px;font-size:13px;color:#6B4E66;margin-top:6px}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.tabela-wrap{overflow-x:auto;background:#FFF9EE;border:1.5px solid #E6D3BC;border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #EFE2D1;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:#6B4E66;font-weight:700;cursor:pointer;user-select:none;background:#FBF1E2}
+th.ativo{color:#8A4A33}
+td small{display:block;color:#6B4E66;font-size:12px}
+tr:last-child td{border-bottom:0}
+.zero{color:#B9A89C}
+</style>
+</head>
+<body>
+<main class="conteudo">
+  <div class="coluna">
+    <div class="topo">
+      <img src="../img/logo-horizontal.png" alt="Sarau">
+      <button id="sair" type="button" class="escondido" style="background:none;border:0;font:inherit;font-size:14px;color:#8A4A33;cursor:pointer;min-height:44px">Sair</button>
+    </div>
+    <h1 style="margin:0;font-size:34px">Embaixadores · estatísticas</h1>
+    <p class="miudo"><a href="equipe.html" style="color:#8A4A33">← Aprovação das páginas</a></p>
+
+    <form id="form-entrar" class="escondido" novalidate style="margin-top:18px">
+      <div class="campo"><label for="login">E-mail ou @ do Sarau</label><input id="login" type="text" autocomplete="username" autocapitalize="none"></div>
+      <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password"></div>
+      <p id="erro" class="aviso erro escondido" role="alert"></p>
+      <button class="botao" type="submit">Entrar</button>
+    </form>
+
+    <div id="painel" class="escondido">
+      <div class="numeros" id="numeros"></div>
+      <div class="grafico">
+        <strong style="font-size:15px;color:#4D3048">Por dia, todos os embaixadores</strong>
+        <div id="grafico"></div>
+        <div class="legenda"><span><i style="background:#C9982F"></i>Visitas às páginas</span><span><i style="background:#8A4A33"></i>Cliques em baixar</span></div>
+      </div>
+      <div class="tabela-wrap"><table>
+        <thead><tr id="cabeca"></tr></thead>
+        <tbody id="corpo"></tbody>
+      </table></div>
+      <p class="miudo" style="margin-top:12px">Visitas: cada pessoa conta uma vez por sessão do navegador. Cliques: toques nos botões Google Play e App Store da página (a instalação em si aparece no Google Play Console, na campanha com o @ do embaixador).</p>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  var C = window.SARAU, sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, txt, cls) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
+  var dados = [], ordem = 'visitas';
+  var COLUNAS = [
+    ['nome', 'Embaixador(a)'], ['visitas', 'Visitas'], ['visitas_7d', 'Últimos 7 dias'],
+    ['cliques_play', 'Google Play'], ['cliques_apple', 'App Store'], ['cliques', 'Cliques total'], ['contas', 'Contas']
+  ];
+
+  $('form-entrar').addEventListener('submit', async function (ev) {
+    ev.preventDefault(); $('erro').classList.add('escondido');
+    var login = $('login').value.trim(), senha = $('senha').value;
+    try {
+      if (login.indexOf('@') > 0) {
+        var r = await sb.auth.signInWithPassword({ email: login, password: senha }); if (r.error) throw new Error('E-mail ou senha incorretos.');
+      } else {
+        var resp = await fetch(C.supabaseUrl + '/functions/v1/entrar-com-usuario', { method: 'POST',
+          headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usuario: login.replace(/^@/, ''), senha: senha }) });
+        var c = await resp.json().catch(function () { return {}; });
+        if (!resp.ok || !c.access_token) throw new Error(c.erro || 'Usuário ou senha incorretos.');
+        await sb.auth.setSession({ access_token: c.access_token, refresh_token: c.refresh_token });
+      }
+      $('senha').value = ''; carregar();
+    } catch (e) { $('erro').textContent = e.message; $('erro').classList.remove('escondido'); }
+  });
+  $('sair').addEventListener('click', async function () { await sb.auth.signOut(); location.reload(); });
+
+  function numero(rotulo, valor) {
+    var d = el('div', null, 'numero'); d.appendChild(el('span', rotulo)); d.appendChild(el('strong', String(valor))); return d;
+  }
+
+  function grafico(dias) {
+    var alvo = $('grafico'); alvo.textContent = '';
+    if (!dias.length) { alvo.appendChild(el('p', 'Ainda sem visitas.', 'miudo')); return; }
+    var W = 800, H = 220, M = { e: 34, d: 8, t: 10, b: 28 };
+    var max = Math.max(1, Math.max.apply(null, dias.map(function (d) { return Math.max(d.visitas, d.cliques); })));
+    var n = dias.length, passo = (W - M.e - M.d) / n, larg = Math.max(2, Math.min(18, passo / 2 - 2));
+    var y = function (v) { return H - M.b - (v / max) * (H - M.t - M.b); };
+    var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Visitas e cliques por dia');
+    function add(tag, at, txt) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+    [0, 0.5, 1].forEach(function (f) {
+      var v = Math.round(max * f);
+      add('line', { x1: M.e, x2: W - M.d, y1: y(v), y2: y(v), stroke: '#EFE2D1' });
+      add('text', { x: M.e - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#6B4E66' }, v);
+    });
+    var cada = Math.ceil(n / 10);
+    dias.forEach(function (d, i) {
+      var x = M.e + i * passo + passo / 2;
+      var r1 = add('rect', { x: x - larg - 1, y: y(d.visitas), width: larg, height: H - M.b - y(d.visitas), fill: '#C9982F', rx: 2 });
+      r1.appendChild(document.createElementNS(ns, 'title')).textContent = d.dia + ': ' + d.visitas + ' visitas';
+      var r2 = add('rect', { x: x + 1, y: y(d.cliques), width: larg, height: H - M.b - y(d.cliques), fill: '#8A4A33', rx: 2 });
+      r2.appendChild(document.createElementNS(ns, 'title')).textContent = d.dia + ': ' + d.cliques + ' cliques';
+      if (i % cada === 0 || i === n - 1) {
+        var p = d.dia.split('-');
+        add('text', { x: x, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: '#6B4E66' }, p[2] + '/' + p[1]);
+      }
+    });
+    alvo.appendChild(svg);
+  }
+
+  function tabela() {
+    var cab = $('cabeca'); cab.textContent = '';
+    COLUNAS.forEach(function (c) {
+      var th = el('th', c[1]); if (c[0] === ordem) th.className = 'ativo';
+      th.onclick = function () { ordem = c[0]; tabela(); }; cab.appendChild(th);
+    });
+    var linhas = dados.slice().sort(function (a, b) {
+      if (ordem === 'nome') return (a.nome || '').localeCompare(b.nome || '', 'pt-BR');
+      return (b[ordem] - a[ordem]) || (b.visitas - a.visitas);
+    });
+    var corpo = $('corpo'); corpo.textContent = '';
+    linhas.forEach(function (d) {
+      var tr = el('tr'); var td = el('td'); td.appendChild(el('span', d.nome));
+      td.appendChild(el('small', '@' + d.usuario)); tr.appendChild(td);
+      COLUNAS.slice(1).forEach(function (c) { var v = d[c[0]] || 0; tr.appendChild(el('td', String(v), v ? '' : 'zero')); });
+      corpo.appendChild(tr);
+    });
+  }
+
+  async function carregar() {
+    var s = await sb.auth.getSession();
+    if (!s.data.session) { $('form-entrar').classList.remove('escondido'); return; }
+    $('form-entrar').classList.add('escondido'); $('sair').classList.remove('escondido');
+    var r = await sb.rpc('embaixadores_para_equipe');
+    if (r.error) { $('form-entrar').insertAdjacentElement('afterend', el('p', 'Esta conta não é da equipe do Sarau.', 'aviso erro')); return; }
+    dados = (r.data || []).filter(function (d) { return d.status === 'aprovado'; }).map(function (d) {
+      d.cliques = (d.cliques_play || 0) + (d.cliques_apple || 0); return d;
+    });
+    var soma = function (k) { return dados.reduce(function (t, d) { return t + (d[k] || 0); }, 0); };
+    var n = $('numeros'); n.textContent = '';
+    n.appendChild(numero('Embaixadores no ar', dados.filter(function (d) { return d.publicado; }).length));
+    n.appendChild(numero('Visitas', soma('visitas')));
+    n.appendChild(numero('Visitas em 7 dias', soma('visitas_7d')));
+    n.appendChild(numero('Cliques Google Play', soma('cliques_play')));
+    n.appendChild(numero('Cliques App Store', soma('cliques_apple')));
+    n.appendChild(numero('Contas indicadas', soma('contas')));
+    var g = await sb.rpc('estatisticas_embaixadores_por_dia');
+    grafico(g.error ? [] : (g.data || []));
+    tabela();
+    $('painel').classList.remove('escondido');
+  }
+  carregar();
+})();
+</script>
+</body>
+</html>

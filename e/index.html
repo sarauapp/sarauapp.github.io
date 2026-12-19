@@ -129,6 +129,19 @@
         apple.href = 'https://apps.apple.com/br/app/id' + C.appleAppId +
           (C.appleProviderToken ? '?pt=' + encodeURIComponent(C.appleProviderToken) + '&ct=' + encodeURIComponent('emb-' + usuario) + '&mt=8' : '');
       } else { desliga(apple, 'App Store · em breve'); }
+      // conta o clique no botão de download (para a página de estatísticas da equipe)
+      [[play, 'play'], [apple, 'apple']].forEach(function (par) {
+        par[0].addEventListener('click', function () {
+          if (!par[0].getAttribute('href')) return;
+          try {
+            fetch(C.supabaseUrl + '/rest/v1/rpc/registrar_clique_embaixador', {
+              method: 'POST', keepalive: true,
+              headers: { 'apikey': C.supabaseAnonKey, 'Authorization': 'Bearer ' + C.supabaseAnonKey, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ p_usuario: usuario, p_loja: par[1] })
+            }).catch(function () {});
+          } catch (e) {}
+        });
+      });
     } else {
       desliga(play, 'Google Play · chega em 20/12');
       desliga(apple, 'App Store · chega em 20/12');
