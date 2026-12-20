@@ -5,9 +5,9 @@
 <h1>Você foi convidada para uma jornada de leitura</h1>
 <p>Cada um no seu ritmo, sem ranking.</p>
 <p><a class="botao" id="abrir" href="#">Abrir no Sarau</a></p>
-<p>Ainda não tem o app? O Sarau chega ao Google Play e à App Store em 20 de dezembro.</p>
+<p>Ainda não tem o app? Baixe no <a href="https://play.google.com/store/apps/details?id=app.sarau.leitura">Google Play</a> ou na <a href="https://apps.apple.com/br/app/id6836049411">App Store</a>.</p>
 <script>
 var id=(new URLSearchParams(location.search).get('id')||'').replace(/[^0-9a-fA-F-]/g,'').slice(0,36);
-document.getElementById('abrir').href='sarau://desafio-aberto/'+id;
+document.getElementById('abrir').href=/android/i.test(navigator.userAgent)?'intent://desafio-aberto/'+id+'#Intent;scheme=sarau;package=app.sarau.leitura;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=app.sarau.leitura')+';end':'sarau://desafio-aberto/'+id;
 </script>
 </main></body></html>
