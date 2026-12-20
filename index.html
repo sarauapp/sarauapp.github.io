@@ -197,9 +197,9 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4 13.6 12l-9.4 9.6c-.3-.2-.5-.6-.5-1.1V3.5c0-.5.2-.9.5-1.1Zm10.8 11 2.6 2.6-11 6.3 8.4-8.9Zm3.9-3.9 2.5 1.4c.8.5.8 1.7 0 2.2l-2.5 1.4-2.8-2.5 2.8-2.5ZM6.6 1.7l11 6.3L15 10.6 6.6 1.7Z"/></svg>
             <span>Dia 20/12 no Google Play</span>
           </span>
-          <span class="botao desligado">
+          <span class="botao desligado loja-apple" aria-disabled="true">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg>
-            Dia 20/12 na App Store
+            <span>Dia 20/12 na App Store</span>
           </span>
         </div>
         <p class="detalhe suave">Grátis. Sem anúncios.</p>
@@ -337,7 +337,7 @@
       </div>
       <div class="perguntas">
         <details><summary>O Sarau é grátis?</summary><p>Sim. Dá para usar tudo sem pagar e sem anúncios.</p></details>
-        <details><summary>Funciona no iPhone?</summary><p>O Sarau chega ao Google Play e à App Store no dia 20 de dezembro.</p></details>
+        <details><summary>Funciona no iPhone?</summary><p>Funciona! O Sarau está no Google Play e na App Store.</p></details>
         <details><summary>Consigo trazer minha estante de outro app?</summary><p>Consegue. Dá para importar um arquivo .csv, ler o código de barras dos seus livros ou fotografar a prateleira para o app reconhecer os títulos.</p></details>
         <details><summary>Quem vê o que eu leio?</summary><p>Você escolhe. O perfil pode ser só para quem você aprovar, e dá para esconder livros específicos. Sua meta e suas estatísticas são só suas.</p></details>
         <details><summary>Posso levar o meu clube do livro?</summary><p>Pode. Crie o clube, convide o grupo pelo código e use o cronograma, os encontros e a Roda de conversa no lugar de vários apps.</p></details>
@@ -349,13 +349,13 @@
     <div class="miolo surge">
       <img src="img/logo-horizontal.png" alt="Sarau" width="467" height="130" style="width:230px;margin:0 auto 30px">
       <h2>Tem uma cadeira <span class="italico">esperando por você</span></h2>
-      <p class="suave">No dia 20 de dezembro o Sarau chega ao Google Play e à App Store. Até lá, siga a gente no Instagram: <a href="https://instagram.com/sarauapp">@sarauapp</a>.</p>
+      <p class="suave" id="chamada-baixar">No dia 20 de dezembro o Sarau chega ao Google Play e à App Store. Até lá, siga a gente no Instagram: <a href="https://instagram.com/sarauapp">@sarauapp</a>.</p>
       <div class="lojas">
         <span class="botao desligado loja-play" aria-disabled="true">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.2 2.4 13.6 12l-9.4 9.6c-.3-.2-.5-.6-.5-1.1V3.5c0-.5.2-.9.5-1.1Zm10.8 11 2.6 2.6-11 6.3 8.4-8.9Zm3.9-3.9 2.5 1.4c.8.5.8 1.7 0 2.2l-2.5 1.4-2.8-2.5 2.8-2.5ZM6.6 1.7l11 6.3L15 10.6 6.6 1.7Z"/></svg>
             <span>Dia 20/12 no Google Play</span>
           </span>
-        <span class="botao desligado">Dia 20/12 na App Store</span>
+        <span class="botao desligado loja-apple" aria-disabled="true"><span>Dia 20/12 na App Store</span></span>
       </div>
     </div>
   </section>
@@ -392,6 +392,22 @@
     });
     var m = document.getElementById('menu-baixar');
     if (m) { m.href = url; m.textContent = 'Baixar o app'; }
+    // App Store: vira link quando o Apple ID estiver no config
+    if (C.appleAppId) {
+      var urlApple = 'https://apps.apple.com/br/app/id' + C.appleAppId;
+      document.querySelectorAll('.loja-apple').forEach(function (el) {
+        var a = document.createElement('a');
+        a.className = 'botao';
+        a.href = urlApple;
+        a.innerHTML = el.innerHTML;
+        a.querySelector('span').textContent = 'Baixar na App Store';
+        el.replaceWith(a);
+      });
+    } else {
+      document.querySelectorAll('.loja-apple span').forEach(function (el) { el.textContent = 'App Store · em breve'; });
+    }
+    var cb = document.getElementById('chamada-baixar');
+    if (cb) cb.innerHTML = 'O Sarau chegou! Baixe agora no Google Play e na App Store e venha ler junto com a gente. Siga também no Instagram: <a href="https://instagram.com/sarauapp">@sarauapp</a>.';
   })();
   const topo = document.getElementById('topo');
   addEventListener('scroll', () => topo.classList.toggle('rolou', scrollY > 8), { passive: true });
