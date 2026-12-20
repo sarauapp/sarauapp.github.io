@@ -6,10 +6,10 @@
 <h1 id="titulo">Leitor no Sarau</h1>
 <p>O Sarau é uma rede social de leitores. Para seguir este perfil, abra o app e toque no botão abaixo.</p>
 <p><a class="botao" id="abrir" href="#">Abrir perfil no Sarau</a></p>
-<p>Ainda não tem o app? O Sarau chega ao Google Play e à App Store em 20 de dezembro.</p>
+<p>Ainda não tem o app? Baixe no <a href="https://play.google.com/store/apps/details?id=app.sarau.leitura">Google Play</a> ou na <a href="https://apps.apple.com/br/app/id6836049411">App Store</a>.</p>
 <script>
 var u=(new URLSearchParams(location.search).get('usuario')||'').toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,20);
-if(u){document.getElementById('titulo').textContent='@'+u+' no Sarau';document.getElementById('arroba').textContent='@'+u;}
-document.getElementById('abrir').href='sarau://perfil/'+u;
+if(u){document.getElementById('titulo').textContent='@'+u+' no Sarau';}
+document.getElementById('abrir').href=/android/i.test(navigator.userAgent)?'intent://perfil/'+u+'#Intent;scheme=sarau;package=app.sarau.leitura;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=app.sarau.leitura')+';end':'sarau://perfil/'+u;
 </script>
 </main></body></html>
