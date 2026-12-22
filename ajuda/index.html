@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como usar o Sarau · Ajuda</title>
+<meta name="description" content="Guia do Sarau: estante, registro de leitura, clubes do livro, desafios, importação do Skoob, Goodreads e Kindle, e tudo o que dá para fazer no app.">
+<meta property="og:title" content="Como usar o Sarau">
+<meta property="og:description" content="Tudo o que dá para fazer no Sarau, explicado passo a passo.">
+<meta property="og:image" content="https://sarauapp.com.br/img/roda.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4D3048">
+<link rel="icon" href="../simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --marfim: #FFF8E7; --papel: #FFFDF6; --cartao: #F8ECD8; --ameixa: #4D3048; --ameixa-escura: #3A2236;
+    --terracota: #C98262; --terracota-texto: #9A5A3E; --salvia: #A8B89F; --oliva: #6F7F5F; --suave: #6E5668; --linha: #E7D7B8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--marfim); color: var(--ameixa); font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  p { margin: 0; }
+  .miolo { width: min(920px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: 'Baskervville', Georgia, serif; font-weight: 600; line-height: 1.12; margin: 0; }
+  .rotulo { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--terracota-texto); font-weight: 500; margin-bottom: 12px; }
+  .suave { color: var(--suave); }
+
+  .topo { position: sticky; top: 0; z-index: 10; background: rgba(255,248,231,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
+  .topo .miolo { display: flex; align-items: center; justify-content: space-between; height: 64px; width: min(1120px, 100% - 40px); }
+  .marca img { height: 34px; width: auto; }
+  .menu { display: flex; gap: 22px; align-items: center; font-size: 15px; }
+  .menu a { text-decoration: none; }
+  .menu a:not(.botao):hover { color: var(--terracota-texto); }
+  .botao { display: inline-flex; align-items: center; gap: 8px; background: var(--ameixa); color: var(--marfim); text-decoration: none; font-weight: 500; padding: 9px 18px; border-radius: 999px; font-size: 14px; }
+  .botao:hover { background: var(--ameixa-escura); }
+  @media (max-width: 560px) { .menu .some { display: none; } }
+
+  .abertura { padding: 48px 0 28px; }
+  .abertura h1 { font-size: clamp(36px, 6vw, 56px); margin-bottom: 14px; }
+  .abertura p { font-size: 18px; max-width: 640px; }
+  .busca { margin-top: 26px; position: relative; max-width: 560px; }
+  .busca input { width: 100%; font: inherit; font-size: 17px; color: var(--ameixa); background: var(--papel); border: 1.5px solid var(--linha); border-radius: 999px; padding: 14px 20px 14px 48px; }
+  .busca input:focus { outline: none; border-color: var(--ameixa); }
+  .busca svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--suave); }
+  .nenhum { display: none; margin-top: 14px; color: var(--suave); }
+
+  .indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .indice a { text-decoration: none; font-size: 14px; padding: 7px 14px; border-radius: 999px; background: var(--cartao); }
+  .indice a:hover { background: var(--linha); }
+
+  section { padding: 30px 0 10px; scroll-margin-top: 76px; }
+  section > h2 { font-size: clamp(28px, 4vw, 36px); margin-bottom: 6px; }
+  section > p.intro { color: var(--suave); margin-bottom: 16px; }
+
+  details { background: var(--papel); border: 1px solid var(--linha); border-radius: 14px; margin-bottom: 10px; }
+  details[open] { border-color: var(--salvia); }
+  summary { cursor: pointer; list-style: none; padding: 16px 52px 16px 20px; font-weight: 500; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 24px; color: var(--terracota-texto); }
+  details[open] summary::after { content: '–'; }
+  .resposta { padding: 0 20px 18px; }
+  .resposta p + p, .resposta p + ol, .resposta p + ul, .resposta ol + p, .resposta ul + p { margin-top: 10px; }
+  .resposta ol, .resposta ul { margin: 0; padding-left: 22px; }
+  .resposta li + li { margin-top: 4px; }
+  .caminho { font-size: 14px; background: var(--cartao); border-radius: 8px; padding: 2px 8px; white-space: nowrap; }
+
+  .ajuda-final { margin: 40px 0 60px; background: var(--ameixa); color: var(--marfim); border-radius: 20px; padding: 30px; }
+  .ajuda-final h2 { font-size: 30px; margin-bottom: 8px; }
+  .ajuda-final a { color: #F5DCC9; }
+
+  footer { border-top: 1px solid var(--linha); padding: 26px 0 34px; font-size: 14px; }
+  footer .miolo { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; width: min(1120px, 100% - 40px); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--terracota-texto); }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="../" aria-label="Sarau, página inicial"><img src="../img/logo-horizontal.png" alt="Sarau" width="467" height="130"></a>
+    <nav class="menu">
+      <a class="some" href="../">Início</a>
+      <a class="some" href="../mudancadeestante/">Importar do Skoob</a>
+      <a class="botao" href="../#baixar">Baixar o app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="abertura">
+  <div class="miolo">
+    <p class="rotulo">Ajuda</p>
+    <h1>Como usar o Sarau</h1>
+    <p class="suave">Tudo o que dá para fazer no app, explicado passo a passo. Digite o que você procura ou escolha um assunto.</p>
+    <div class="busca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="procurar" style="position:absolute;left:-9999px">Procurar na ajuda</label>
+      <input id="procurar" type="search" placeholder="Ex.: importar do Skoob, cronograma, meta" autocomplete="off">
+    </div>
+    <p class="nenhum" id="nenhum">Não achamos nada com essas palavras. Tente outras ou fale com a gente no fim da página.</p>
+    <nav class="indice" aria-label="Assuntos">
+      <a href="#comecar">Começar</a>
+      <a href="#estante">Estante</a>
+      <a href="#ler">Registrar leitura</a>
+      <a href="#poltrona">Poltrona e Salão</a>
+      <a href="#opinar">Avaliar e prosear</a>
+      <a href="#clubes">Clubes do livro</a>
+      <a href="#desafios">Desafios</a>
+      <a href="#amigos">Amigos e mensagens</a>
+      <a href="#numeros">Números e retrospectiva</a>
+      <a href="#importar">Importar estante</a>
+      <a href="#editoras">Editoras</a>
+      <a href="#conta">Conta e privacidade</a>
+    </nav>
+  </div>
+</div>
+
+<div class="miolo">
+
+<section id="comecar">
+  <h2>Começar</h2>
+  <p class="intro">Os primeiros passos depois de baixar o app.</p>
+  <details><summary>Como criar minha conta</summary><div class="resposta">
+    <p>Baixe o Sarau na Google Play ou na App Store, abra o app e crie a conta com seu e-mail. Se alguém te indicou o Sarau, escreva o @ dessa pessoa no campo de indicação.</p>
+  </div></details>
+  <details><summary>Como escolher meu nome de usuário</summary><div class="resposta">
+    <p>Na aba <span class="caminho">Perfil</span>, toque em <strong>Escolher nome de usuário</strong>. É por ele que as pessoas te encontram e te marcam, como @seunome.</p>
+  </div></details>
+  <details><summary>O que é o perfil literário</summary><div class="resposta">
+    <p>É um quiz rápido sobre o seu jeito de ler: gêneros, autores e como você gosta de ler em companhia. No fim você ganha um cartão de leitor para o seu perfil, e o Sarau usa o resultado para te mostrar leitores e posts parecidos com você.</p>
+    <p>Para ver, ajustar ou refazer: <span class="caminho">Perfil › Conta e configurações › Perfil literário</span>.</p>
+  </div></details>
+  <details><summary>Como funciona a aba Início</summary><div class="resposta">
+    <p>A aba Início tem quatro partes:</p>
+    <ul>
+      <li><strong>Amigos:</strong> o que as pessoas que você segue estão lendo, avaliando e postando.</li>
+      <li><strong>O Sarau:</strong> o que está acontecendo na comunidade toda, com o que está em alta.</li>
+      <li><strong>Proseando:</strong> conversas rápidas sobre livros, com hashtags.</li>
+      <li><strong>Na poltrona:</strong> quem está lendo agora.</li>
+    </ul>
+  </div></details>
+</section>
+
+<section id="estante">
+  <h2>Estante</h2>
+  <p class="intro">Seus livros, organizados do seu jeito.</p>
+  <details><summary>Como adicionar um livro</summary><div class="resposta">
+    <ol>
+      <li>Na aba <span class="caminho">Estante</span>, toque em <strong>Adicionar livro</strong>.</li>
+      <li>Busque pelo título, pelo autor ou pelo ISBN. A busca entende erro de digitação.</li>
+      <li>Escolha o livro e a estante: Lendo, Quero ler ou Lido.</li>
+    </ol>
+    <p>Cada livro aparece uma vez só, com as edições dentro. Buscando pelo ISBN, você cai direto na edição certa. Não achou? Toque em <strong>Buscar fora do Sarau</strong> ou cadastre o livro você mesmo.</p>
+  </div></details>
+  <details><summary>Como adicionar pelo código de barras</summary><div class="resposta">
+    <p>Na aba Estante, toque em <strong>Escanear código de barras</strong> e aponte a câmera para o código no verso do livro. Dá para escanear vários livros seguidos.</p>
+  </div></details>
+  <details><summary>Quais são as estantes</summary><div class="resposta">
+    <ul>
+      <li><strong>Lendo, Quero ler e Lido:</strong> o momento de cada livro.</li>
+      <li><strong>Abandonei:</strong> aparece quando você abandona algum livro.</li>
+      <li><strong>Tenho:</strong> os livros que você tem em casa, lidos ou não.</li>
+      <li><strong>Favoritos:</strong> os livros que você marcou com 💜.</li>
+    </ul>
+  </div></details>
+  <details><summary>Como buscar um livro só entre os meus</summary><div class="resposta">
+    <p>No topo da estante, use o campo <strong>Buscar nos meus livros</strong>. Ele procura em todas as estantes de uma vez, pelo título, autor, editora ou ISBN.</p>
+  </div></details>
+  <details><summary>Como ver em lista ou em grade, ordenar e filtrar</summary><div class="resposta">
+    <p>Na estante você escolhe ver os livros em <strong>lista</strong> ou em <strong>grade de capas</strong>, e pode ordenar por título, autor, data em que adicionou ou data em que terminou. Na estante Lido, dá para filtrar pelo ano da leitura. Também dá para filtrar por formato e achar os livros que estão sem capa.</p>
+  </div></details>
+  <details><summary>Como mover ou remover vários livros de uma vez</summary><div class="resposta">
+    <p>Segure o dedo sobre um livro para começar a seleção, toque nos outros e escolha <strong>Mover para…</strong> ou <strong>Remover</strong>.</p>
+  </div></details>
+  <details><summary>Físico, e-book ou audiolivro: como marcar o formato</summary><div class="resposta">
+    <p>Na página do livro, em <strong>Como estou lendo</strong>, marque Físico, E-book ou Audiolivro. Dá para marcar mais de um, se você alterna. Depois, use o filtro de formato na estante.</p>
+  </div></details>
+  <details><summary>Estou lendo outra edição: como trocar</summary><div class="resposta">
+    <p>Na página do livro, toque em <strong>Trocar de edição</strong> e escolha a sua. Suas leituras, nota e resenha continuam com você. Se as páginas da sua edição forem diferentes, use <strong>Ajustar páginas da edição</strong>.</p>
+  </div></details>
+  <details><summary>Como mudar as datas de início e de término</summary><div class="resposta">
+    <p>Na página do livro, ajuste <strong>Comecei em</strong> e <strong>Terminei em</strong>. As datas contam para a sua retrospectiva e para os números do ano.</p>
+  </div></details>
+  <details><summary>Como definir minha meta de leitura do ano</summary><div class="resposta">
+    <p>No seu perfil, toque na meta do ano e escolha quantos livros quer ler no ano. O Sarau vai contando conforme você marca os livros como lidos.</p>
+  </div></details>
+  <details><summary>Como criar listas de leitura</summary><div class="resposta">
+    <p>Em <span class="caminho">Perfil › Conta e configurações › Minhas listas</span>, crie listas como "Para ler nas férias" ou "Clássicos que amo". Dá para adicionar livros direto da página de cada um e compartilhar a lista.</p>
+  </div></details>
+  <details><summary>Os dados de um livro estão errados</summary><div class="resposta">
+    <p>Na página do livro, toque em <strong>Dados errados? Corrigir</strong>. Você pode corrigir capa, páginas, editora e outros dados, e a correção vale na hora para todo mundo. É assim que a comunidade constrói o catálogo do Sarau junto.</p>
+  </div></details>
+</section>
+
+<section id="ler">
+  <h2>Registrar leitura</h2>
+  <p class="intro">Acompanhe onde você está em cada livro.</p>
+  <details><summary>Como registrar até onde li</summary><div class="resposta">
+    <ol>
+      <li>Abra o livro que está lendo e toque em <strong>Registrar leitura</strong>.</li>
+      <li>Diga onde parou: pela página ou pela porcentagem. Para audiolivro, pelo tempo.</li>
+      <li>Se quiser, escreva um comentário sobre o trecho e adicione fotos.</li>
+    </ol>
+    <p>Comentários sobre o trecho podem ter até 2.000 caracteres.</p>
+  </div></details>
+  <details><summary>Leio no Kindle: posso registrar em porcentagem?</summary><div class="resposta">
+    <p>Pode. No registro, escolha a porcentagem em vez da página. Nos clubes, o seu progresso aparece junto com o de quem registra em páginas.</p>
+  </div></details>
+  <details><summary>Comecei o livro antes de entrar no Sarau</summary><div class="resposta">
+    <p>No primeiro registro, toque em <strong>Comecei este livro antes do Sarau</strong> e diga em que página você estava. Assim, a leitura de hoje não conta as páginas antigas.</p>
+  </div></details>
+  <details><summary>Como marcar que terminei</summary><div class="resposta">
+    <p>Ao registrar a última página, aparece o botão <strong>Marcar como lido</strong>. Você também pode tocar em <strong>Terminei</strong> na página do livro. Aí é só avaliar e, se quiser, compartilhar nos stories.</p>
+  </div></details>
+  <details><summary>Como compartilhar nos stories</summary><div class="resposta">
+    <p>Depois de registrar uma leitura ou terminar um livro, toque em <strong>Compartilhar nos stories</strong>. O Sarau monta uma imagem bonita com a capa e o seu progresso para você postar.</p>
+  </div></details>
+  <details><summary>O lembrete diário de leitura</summary><div class="resposta">
+    <p>O Sarau pode te lembrar de ler e de registrar a leitura. Para escolher o que você quer receber, vá em <span class="caminho">Perfil › Conta e configurações › Notificações no celular</span>.</p>
+  </div></details>
+</section>
+
+<section id="poltrona">
+  <h2>Poltrona e Salão</h2>
+  <p class="intro">Um cantinho para ler com calma, sozinho ou acompanhado.</p>
+  <details><summary>O que é a poltrona</summary><div class="resposta">
+    <p>É a sua sala de leitura no app. Toque nos objetos da ilustração: o relógio de bolso abre o relógio de leitura, o rádio toca músicas e sons para ler, e a estante mostra as suas relíquias.</p>
+  </div></details>
+  <details><summary>Como usar o relógio de leitura</summary><div class="resposta">
+    <p>Escolha o livro e o modo: <strong>Livre</strong>, que conta o tempo até você parar, ou <strong>Pomodoro</strong>, com tempos de leitura e de pausa. No fim, toque em <strong>Parar e registrar a leitura</strong> para salvar o tempo e a página.</p>
+  </div></details>
+  <details><summary>O que é o Salão</summary><div class="resposta">
+    <p>É uma sala aberta da poltrona para ler junto. Quem abre o Salão controla o relógio e a música, e quem entra lê no mesmo ritmo, cada um o seu livro. Não tem conversa: é para ler.</p>
+  </div></details>
+</section>
+
+<section id="opinar">
+  <h2>Avaliar e prosear</h2>
+  <p class="intro">Conte o que achou e converse sobre livros.</p>
+  <details><summary>Como avaliar um livro</summary><div class="resposta">
+    <p>Na página do livro, toque em <strong>Avaliar</strong>. A nota vai de meia a cinco estrelas, e você pode escrever uma resenha. Se ela contar partes da história, marque como spoiler: o texto fica escondido até a pessoa tocar.</p>
+  </div></details>
+  <details><summary>Como escrever sobre um livro</summary><div class="resposta">
+    <p>Na página do livro, toque em <strong>Escrever sobre o livro</strong> para postar uma reflexão, uma citação ou uma pergunta. O post aparece na página do livro e no feed, com até 2.000 caracteres.</p>
+  </div></details>
+  <details><summary>O que é o Proseando</summary><div class="resposta">
+    <p>É o espaço de conversas rápidas sobre livros, na aba Início. Use hashtags para entrar nos assuntos em alta e toque numa hashtag para ver tudo o que falaram sobre ela.</p>
+  </div></details>
+  <details><summary>Onde vejo o que escrevi</summary><div class="resposta">
+    <p>No seu perfil ficam as suas avaliações, resenhas e posts. Em <span class="caminho">Perfil › Conta e configurações</span> você também acha tudo o que já mandou para a equipe do Sarau.</p>
+  </div></details>
+</section>
+
+<section id="clubes">
+  <h2>Clubes do livro</h2>
+  <p class="intro">Para quem lê junto, e para quem organiza.</p>
+  <details><summary>Como entrar em um clube</summary><div class="resposta">
+    <p>Na aba <span class="caminho">Clubes</span>, descubra os clubes abertos e peça para entrar. Se você recebeu um código de convite, toque em <strong>Entrar com código</strong>.</p>
+  </div></details>
+  <details><summary>Como criar meu clube</summary><div class="resposta">
+    <ol>
+      <li>Na aba Clubes, toque em <strong>Novo clube</strong>.</li>
+      <li>Dê um nome, uma descrição e uma capa.</li>
+      <li>Escolha o livro atual e convide as pessoas pelo código ou pelo link.</li>
+    </ol>
+    <p>O clube pode ser fechado, só para convidados, ou aberto, para aparecer em Descobrir clubes. Para abrir o clube, o dono precisa ter foto no perfil.</p>
+  </div></details>
+  <details><summary>Como montar o cronograma de leitura</summary><div class="resposta">
+    <p>Em <span class="caminho">Clube › Cronograma</span>, toque em <strong>Gerar automaticamente</strong> e escolha como dividir o livro: <strong>por capítulos</strong>, <strong>por páginas</strong> ou <strong>por %</strong>. Depois diga o ritmo ou a data de fim, e o Sarau monta as etapas com as datas. Também dá para criar e editar cada etapa à mão.</p>
+    <p>A divisão por % é a melhor para clubes com gente lendo no Kindle, no e-book ou em edições diferentes. Nos cronogramas por páginas, cada etapa mostra a porcentagem equivalente.</p>
+  </div></details>
+  <details><summary>Como funcionam as etapas e os spoilers</summary><div class="resposta">
+    <p>Cada etapa tem a sua conversa. Os comentários das etapas que você ainda não leu ficam escondidos, para ninguém levar spoiler. Quando você registra a leitura e passa de uma etapa, ela é marcada como concluída sozinha.</p>
+  </div></details>
+  <details><summary>O que é a roda de conversa</summary><div class="resposta">
+    <p>É o bate-papo do clube, em tempo real, como um grupo. Use para combinar encontros e conversar sobre tudo, com o cuidado de marcar spoilers.</p>
+  </div></details>
+  <details><summary>Como marcar encontros e lembretes</summary><div class="resposta">
+    <p>Em <span class="caminho">Clube › Encontros</span>, marque a data e até onde é preciso ter lido. O Sarau lembra os membros antes de cada encontro.</p>
+  </div></details>
+  <details><summary>Como escolher o próximo livro em grupo</summary><div class="resposta">
+    <p>Os membros indicam livros em <strong>Indicar livro</strong>, e quem organiza abre uma <strong>Nova votação</strong>. Os livros que o clube já leu ficam na <strong>Estante do clube</strong>.</p>
+  </div></details>
+  <details><summary>O que são as leituras coletivas</summary><div class="resposta">
+    <p>São leituras abertas para toda a comunidade, muitas vezes com livros de editoras parceiras e eventos especiais. Qualquer pessoa pode entrar, seguir o cronograma e conversar em cada etapa.</p>
+  </div></details>
+</section>
+
+<section id="desafios">
+  <h2>Desafios</h2>
+  <p class="intro">Ler junto rende mais.</p>
+  <details><summary>O que é o Desafio de Check-in</summary><div class="resposta">
+    <p>É um desafio entre amigos: cada um faz o check-in do que leu no dia, e o ranking mostra quem está firme. Quem organiza escolhe as regras, como o prazo para fazer o check-in e se os check-ins passam por conferência.</p>
+  </div></details>
+  <details><summary>O que é uma Jornada</summary><div class="resposta">
+    <p>É um desafio aberto, sem ranking, que qualquer pessoa pode criar e qualquer pessoa pode entrar. Serve para ler junto por um tema ou meta, cada um no seu ritmo.</p>
+  </div></details>
+  <details><summary>O que é a trilha e os corações</summary><div class="resposta">
+    <p>A trilha mostra o caminho de cada participante em uma leitura ou jornada. Você pode mandar um 💜 para incentivar quem está lendo junto. Quando várias pessoas mandam coração para você, chega um aviso só, e tocando nele você vê quem mandou.</p>
+  </div></details>
+</section>
+
+<section id="amigos">
+  <h2>Amigos e mensagens</h2>
+  <p class="intro">Encontre gente que lê parecido com você.</p>
+  <details><summary>Como encontrar leitores</summary><div class="resposta">
+    <p>Use <strong>Encontrar leitores</strong> para achar pessoas pelo nome ou pelo @, e ver quem tem o perfil literário parecido com o seu.</p>
+  </div></details>
+  <details><summary>Como seguir alguém</summary><div class="resposta">
+    <p>No perfil da pessoa, toque em <strong>Seguir</strong>. Se o perfil dela for privado, ela recebe um pedido e precisa aprovar.</p>
+  </div></details>
+  <details><summary>Como mandar mensagem</summary><div class="resposta">
+    <p>No perfil da pessoa, toque em mensagem, ou abra as <strong>Mensagens</strong> e escolha com quem conversar. Para mandar mensagem, você precisa seguir a pessoa.</p>
+  </div></details>
+  <details><summary>Onde vejo meus avisos</summary><div class="resposta">
+    <p>No sininho de avisos ficam curtidas, comentários, novos seguidores, convites e novidades do Sarau.</p>
+  </div></details>
+  <details><summary>Como bloquear ou denunciar</summary><div class="resposta">
+    <p>No perfil da pessoa, use o menu para bloquear ou denunciar. Posts, comentários e livros também podem ser denunciados pelo menu de cada um. A lista de quem você bloqueou fica em <span class="caminho">Perfil › Conta e configurações › Pessoas bloqueadas</span>.</p>
+  </div></details>
+</section>
+
+<section id="numeros">
+  <h2>Números e retrospectiva</h2>
+  <p class="intro">Veja a sua vida de leitura em números.</p>
+  <details><summary>Onde vejo minhas estatísticas</summary><div class="resposta">
+    <p>No seu perfil, abra as <strong>Estatísticas</strong> para ver quantos livros e páginas leu, seus gêneros e autores mais lidos e a sua leitura mês a mês.</p>
+  </div></details>
+  <details><summary>Como fazer minha retrospectiva</summary><div class="resposta">
+    <p>Na <strong>Retrospectiva</strong> do perfil, o Sarau monta o seu ano de leitura, pronto para compartilhar nos stories. Para os livros entrarem no mês certo, confira as datas em que terminou cada um.</p>
+  </div></details>
+  <details><summary>O que é o meu nível</summary><div class="resposta">
+    <p>O nível sobe conforme você lê, registra, avalia e ajuda a comunidade, por exemplo corrigindo dados de livros. Toque no selo de nível do seu perfil para ver o seu.</p>
+  </div></details>
+  <details><summary>O que são as relíquias e o Caderno de Lacres</summary><div class="resposta">
+    <p>Relíquias são prêmios dos eventos do Sarau que ficam no seu perfil para sempre. No Caderno de Lacres você acompanha o que já completou em cada evento.</p>
+  </div></details>
+</section>
+
+<section id="importar">
+  <h2>Importar estante</h2>
+  <p class="intro">Traga seus livros de outros apps. Tudo fica em <span class="caminho">Estante › Importar de outro app</span>.</p>
+  <details><summary>Como trazer minha estante do Skoob</summary><div class="resposta">
+    <p>O Skoob não exporta a estante, então criamos a extensão <strong>Mudança de Estante</strong>, para o Chrome no computador.</p>
+    <ol>
+      <li>Baixe e instale a extensão pela página <a href="../mudancadeestante/">Mudança de Estante</a>.</li>
+      <li>Com o Skoob aberto e logado no Chrome, toque na extensão e em <strong>Coletar minha estante</strong>.</li>
+      <li>Confira a conta no fim ("Seu Skoob tem X livros…") e baixe o arquivo .csv.</li>
+      <li>Mande o arquivo para o celular e escolha em <span class="caminho">Importar de outro app</span>.</li>
+    </ol>
+    <p>Vêm junto as notas, as resenhas, as datas de leitura e os livros lidos, lendo, quero ler, abandonados e só tenho.</p>
+  </div></details>
+  <details><summary>Como trazer minha biblioteca do Kindle</summary><div class="resposta">
+    <p>Use a mesma extensão Mudança de Estante. Abra a sua biblioteca em ler.amazon.com.br, logada, toque na extensão e escolha Kindle. Os livros entram marcados como E-book. Os que você já tem na estante em outra edição não se repetem: só ganham a marcação de E-book.</p>
+  </div></details>
+  <details><summary>Como trazer do Goodreads ou do StoryGraph</summary><div class="resposta">
+    <p>No site do Goodreads, no computador, exporte a sua biblioteca em <strong>My Books › Import and export</strong>. No StoryGraph, use <strong>Manage Account › Export Your StoryGraph Data</strong>. Depois, escolha o arquivo .csv no Sarau.</p>
+  </div></details>
+  <details><summary>Como importar uma planilha minha</summary><div class="resposta">
+    <p>Monte uma planilha no Excel ou no Google Planilhas com os livros, uma linha para cada, e salve como .csv. Só o título é obrigatório. Dá para incluir autor, ISBN, status, nota, resenha, datas de início e de término, páginas, editora, gênero, formato e mais. O app mostra as colunas aceitas na tela de importação.</p>
+  </div></details>
+  <details><summary>Se eu importar de novo, os livros se repetem?</summary><div class="resposta">
+    <p>Não. O que já está na sua estante continua como está, com notas e resenhas, e só entra o que faltou. Se a internet cair no meio de uma importação longa, o app oferece continuar de onde parou.</p>
+  </div></details>
+</section>
+
+<section id="editoras">
+  <h2>Editoras</h2>
+  <p class="intro">Conheça o catálogo das editoras parceiras.</p>
+  <details><summary>Onde vejo os livros de uma editora</summary><div class="resposta">
+    <p>Em <strong>Explorar</strong>, abra a aba <strong>Editoras</strong> e escolha uma. As editoras parceiras do Sarau têm uma página própria, com o catálogo completo e o link para a loja delas.</p>
+  </div></details>
+  <details><summary>Sou de uma editora e quero estar no Sarau</summary><div class="resposta">
+    <p>Escreva para <a href="mailto:contato.sarauapp@gmail.com">contato.sarauapp@gmail.com</a>. Nossa equipe cadastra o catálogo de vocês e monta a página da editora, sem custo.</p>
+  </div></details>
+</section>
+
+<section id="conta">
+  <h2>Conta e privacidade</h2>
+  <p class="intro">Você decide quem vê o quê.</p>
+  <details><summary>Como editar meu perfil</summary><div class="resposta">
+    <p>Em <span class="caminho">Perfil › Conta e configurações</span>, mude o nome de exibição, a bio e a foto, e toque em <strong>Salvar perfil</strong>.</p>
+  </div></details>
+  <details><summary>Perfil público ou privado: qual a diferença</summary><div class="resposta">
+    <p>Com o perfil <strong>público</strong>, qualquer pessoa pode te seguir e ver o que você lê. Com o perfil <strong>privado</strong>, só quem você aprovar te segue e vê as suas leituras. Os pedidos ficam em <span class="caminho">Conta e configurações › Pedidos para seguir</span>.</p>
+  </div></details>
+  <details><summary>Como escolher as notificações</summary><div class="resposta">
+    <p>Em <span class="caminho">Conta e configurações › Notificações no celular</span>, escolha o que quer receber: curtidas, comentários, clubes, desafios, o lembrete diário de leitura e as novidades do Sarau.</p>
+  </div></details>
+  <details><summary>Como mandar uma sugestão ou avisar de um erro</summary><div class="resposta">
+    <p>Em <span class="caminho">Conta e configurações › Enviar opinião ou erro</span>. As respostas da equipe aparecem em <strong>Minhas opiniões</strong>.</p>
+  </div></details>
+  <details><summary>Como excluir minha conta</summary><div class="resposta">
+    <p>Em <span class="caminho">Conta e configurações › Excluir conta</span>, ou pela página <a href="../excluir-conta.html">Excluir conta</a> do site. Seus dados são apagados conforme a nossa <a href="../privacidade.html">política de privacidade</a>.</p>
+  </div></details>
+</section>
+
+<div class="ajuda-final">
+  <h2>Não achou o que procurava?</h2>
+  <p>Mande pelo app em <strong>Enviar opinião ou erro</strong>, escreva para <a href="mailto:contato.sarauapp@gmail.com">contato.sarauapp@gmail.com</a> ou fale com a gente no Instagram <a href="https://instagram.com/sarauapp">@sarauapp</a>.</p>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="miolo">
+    <a href="../" aria-label="Sarau"><img src="../img/logo-horizontal.png" alt="Sarau" width="467" height="130" style="width:auto;height:30px"></a>
+    <nav>
+      <a href="../termos.html">Termos de uso</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="../embaixadores/">Embaixadores</a>
+      <a href="../excluir-conta.html">Excluir conta</a>
+      <a href="mailto:contato.sarauapp@gmail.com">contato.sarauapp@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var campo = document.getElementById('procurar');
+    var nenhum = document.getElementById('nenhum');
+    var itens = Array.prototype.slice.call(document.querySelectorAll('section details'));
+    var secoes = Array.prototype.slice.call(document.querySelectorAll('main section'));
+    var norm = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    var textos = itens.map(function (d) { return norm(d.textContent); });
+    campo.addEventListener('input', function () {
+      var termos = norm(campo.value).split(/\s+/).filter(Boolean);
+      var achou = 0;
+      itens.forEach(function (d, i) {
+        var ok = termos.every(function (t) { return textos[i].indexOf(t) >= 0; });
+        d.style.display = ok ? '' : 'none';
+        d.open = termos.length > 0 && ok;
+        if (ok) achou++;
+      });
+      secoes.forEach(function (s) {
+        var visiveis = s.querySelectorAll('details:not([style*="none"])').length;
+        s.style.display = visiveis ? '' : 'none';
+      });
+      nenhum.style.display = termos.length && !achou ? 'block' : 'none';
+    });
+    // abre a pergunta quando o link aponta direto para ela
+    if (location.hash) {
+      var alvo = document.querySelector(location.hash);
+      if (alvo && alvo.tagName === 'DETAILS') alvo.open = true;
+    }
+  })();
+</script>
+</body>
+</html>
